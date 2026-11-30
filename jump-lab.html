@@ -113,7 +113,7 @@ a{color:var(--blue)}
     <li><b>Hold your phone flat against your chest</b> with both hands, elbows tucked in. Keep it pressed there the whole time. Don't swing your arms.</li>
     <li><b>Stand still</b> when you're told to. The phone uses this moment to weigh you.</li>
     <li class="cmjOnly">When you hear <b>"Jump!"</b>, dip down and jump straight up as high as you can.</li>
-    <li class="sjOnly" style="display:none">When you hear <b>"Squat down"</b>, bend into a half squat and <b>hold still</b> there.</li>
+    <li class="sjOnly" style="display:none">When you hear <b>"Squat down"</b>, go down to your <b>lowest position</b> (the bottom of your jump) and <b>hold still</b> there until "Jump!".</li>
     <li class="sjOnly" style="display:none">When you hear <b>"Jump!"</b>, jump straight up as high as you can <b>without dipping first</b>.</li>
     <li><b>Land on both feet</b> and stand still again until it says "Done".</li>
   </ol>
@@ -325,7 +325,7 @@ async function doJump(useDemo){
   if(!okStill) return fail('wobbly');
   cancelAnimationFrame(traceRAF); drawTrace(g0);
 
-  if(type==='sj'){ live('Squat down','Bend into a half squat and hold still'); say('Squat down and hold.'); beep(660,120);
+  if(type==='sj'){ live('Squat down','Go to your lowest position and hold still'); say('Squat down to your lowest position, and hold still.'); beep(660,120);
     await wait(2600); if(my!==run) return; }
   // countdown
   for(const n of ['3','2','1']){ live(n,'Get ready to jump'); say(n); beep(880,120); buzz(60); await wait(850); if(my!==run) return; }
