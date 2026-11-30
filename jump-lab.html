@@ -419,8 +419,9 @@ function analyse(raw,g0,sdBW=0.02,vert=null,type='cmj'){
   if(core[1]>=n-2) return {landingAbs:null};               // still in the air
   // 2) Landing is sharp at the chest: the first rise through 1.5 body weights into the landing spike.
   //    Take-off is NOT visible at the chest (the trunk's push ends early and the phone jolts in the air), so it is
-  //    predicted from two push features, using offsets measured against force plates (5 jumps, 2 people, 2 iPhones):
-  //    take-off = push peak + 0.181 s, and = fall through 1.5 body weights + 0.109 s; the two are averaged.
+  //    predicted from push features, using offsets measured against force plates.
+  //    CMJ (5 jumps, 2 people, 2 iPhones): take-off = push peak + 0.181 s, and = fall through 1.5 body weights + 0.109 s, averaged.
+  //    SJ (3 jumps, 1 person): take-off = push peak + 0.213 s on its own (the 1.5 body weight fall was less consistent).
   const [Lk]=argmax(core[1],core[1]+30);
   let i1=Lk; while(i1>core[0] && bw[i1-1]>=1.5) i1--;
   const f8=butter(bw,8,fs);
@@ -428,7 +429,7 @@ function analyse(raw,g0,sdBW=0.02,vert=null,type='cmj'){
   if(Pk<0 || pv<1.5) return {error:'nojump'};
   let k=Pk; while(k<Lk && f8[k]>=1.5) k++;
   const fall15=k-1+(1.5-f8[k-1])/((f8[k]-f8[k-1])||-1);
-  const to=((Pk+18.1)+(fall15+10.9))/2;
+  const to=type==='sj'? Pk+21.3 : ((Pk+18.1)+(fall15+10.9))/2;
   const ld=i1-1+(1.5-bw[i1-1])/((bw[i1]-bw[i1-1])||1);
   if(ld-to<8) return {error:'nojump'};
   const i0=Math.floor(to), P=Pk, best=[i0,i1];
