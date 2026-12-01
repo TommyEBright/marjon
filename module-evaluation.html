@@ -5,184 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module Evaluation Tool</title>
 <style>
-:root{--navy:#003d50;--teal:#00857e;--blue:#0071bc;--plum:#8b3556;--ink:#1d1d1b;--muted:#5b6670;--line:#d9e2e7;--bg:#f4f8fa;--warn:#b4491a}
+:root{--navy:#003d50;--teal:#00857e;--blue:#0071bc;--plum:#8b3556;--ink:#1d1d1b;--muted:#5b6670;--line:#d9e2e7;--bg:#f4f8fa}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 header.top{background:var(--navy);color:#fff;padding:1.2rem 2rem;border-bottom:.35rem solid var(--teal)}
-header.top h1{margin:0;font-size:1.5rem}
-header.top p{margin:.2rem 0 0;opacity:.85;font-size:.9rem}
-nav.steps{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 2rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav.steps button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:.55rem .9rem;border-radius:.6rem;cursor:pointer;font-weight:bold;font-size:.9rem}
-nav.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-nav.steps button:disabled{opacity:.4;cursor:not-allowed}
-main{max-width:1200px;margin:0 auto;padding:1.5rem 2rem 4rem}
-.panel{display:none}.panel.on{display:block}
+header.top h1{margin:0;font-size:1.45rem}header.top p{margin:.2rem 0 0;opacity:.85;font-size:.9rem}
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1.5rem 4rem}
 .card{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;margin-bottom:1rem}
-h2{color:var(--navy);margin:0 0 .6rem;font-size:1.3rem}
-h3{color:var(--navy);margin:0 0 .5rem;font-size:1.05rem}
-.muted{color:var(--muted);font-size:.9rem}
-.btn{background:var(--navy);color:#fff;border:0;padding:.6rem 1rem;border-radius:.6rem;cursor:pointer;font-weight:bold;font-size:.9rem}
+h2{color:var(--navy);margin:0 0 .3rem;font-size:1.2rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.9rem;margin-right:.5rem;vertical-align:1px}
+.muted{color:var(--muted);font-size:.9rem}.small{font-size:.82rem}
+.btn{background:var(--navy);color:#fff;border:0;padding:.65rem 1.1rem;border-radius:.6rem;cursor:pointer;font-weight:bold;font-size:.92rem}
 .btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-.btn.small{padding:.3rem .6rem;font-size:.8rem}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.drop{border:2px dashed #abd6d9;border-radius:.8rem;padding:2rem;text-align:center;background:#f7fbfd;cursor:pointer}
+.drop{border:2px dashed #abd6d9;border-radius:.8rem;padding:1.4rem;text-align:center;background:#f7fbfd;cursor:pointer}
 .drop.over{background:#e6f4f3}
 select,input[type=text],textarea{font:inherit;padding:.45rem .6rem;border:1px solid #b9c6cd;border-radius:.45rem;width:100%;background:#fff}
-textarea{min-height:4.2rem;resize:vertical}
-label.f{display:block;font-weight:bold;font-size:.85rem;color:var(--navy);margin:.6rem 0 .25rem}
-.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.stat{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1rem}
-.stat b{display:block;font-size:1.8rem;color:var(--navy)}
-.bar{display:flex;height:1.4rem;border-radius:.35rem;overflow:hidden;background:#eef2f4;min-width:200px}
-.bar span{display:block;height:100%}
-table{border-collapse:collapse;width:100%}
-td,th{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.9rem}
-th{color:var(--navy);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;margin:.4rem 0 .8rem}
-.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;margin-right:.3rem;vertical-align:-1px}
-.two{display:grid;grid-template-columns:280px 1fr;gap:1rem}
-@media(max-width:800px){.two{grid-template-columns:1fr}}
-.themes li{list-style:none;padding:.45rem .6rem;border-radius:.5rem;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}
-.themes ul{padding:0;margin:0}
-.themes li:hover{background:#eef5f8}.themes li.on{background:var(--navy);color:#fff}
-.cnt{font-size:.78rem;white-space:nowrap}
-.comment{border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;margin-bottom:.6rem;background:#fff}
-.comment.review{border-color:var(--warn);background:#fff8f3}
-.badge{display:inline-block;font-size:.72rem;font-weight:bold;padding:.1rem .45rem;border-radius:.3rem;margin-right:.35rem;text-transform:uppercase;letter-spacing:.03em}
-.b-imp{background:#f6e7ee;color:var(--plum)}.b-pos{background:#e3f3f1;color:#00625d}.b-flag{background:#fde9dc;color:var(--warn)}.b-rev{background:#fff0c2;color:#7a5600}
-.chip{display:inline-flex;align-items:center;gap:.3rem;background:#e8f0f6;color:var(--navy);border-radius:1rem;padding:.1rem .55rem;font-size:.78rem;margin:.25rem .25rem 0 0}
-.chip button{border:0;background:none;cursor:pointer;color:var(--navy);font-size:.85rem;padding:0}
-.chip.man{background:#dcefe0}
-.ctext{margin:.35rem 0}
-.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-.cov{height:.8rem;background:#eef2f4;border-radius:.4rem;overflow:hidden}.cov span{display:block;height:100%;background:var(--teal)}
-.action{border-left:.35rem solid var(--teal)}
-.action.next{border-left-color:var(--blue)}
-.warnbox{background:#fff8f3;border:1px solid #f0c9b0;border-radius:.6rem;padding:.8rem 1rem;color:#7a2f0d;font-size:.9rem}
-.okbox{background:#eef8f2;border:1px solid #b5dcc4;border-radius:.6rem;padding:.8rem 1rem;color:#1d5c34;font-size:.9rem}
-iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:.8rem;background:#fff}
-.small{font-size:.8rem}
-.kw{font-family:Consolas,monospace;font-size:.8rem}
+textarea{min-height:2.8rem;resize:vertical}
+label.f{display:block;font-weight:bold;font-size:.82rem;color:var(--navy);margin:.55rem 0 .2rem}
+.ok{color:#1d5c34}.warn{color:#9a3b12}
+.stats{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:.8rem 0}
+.stat{border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem}.stat b{display:block;font-size:1.5rem;color:var(--navy)}
+.dim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 7.5rem;gap:.8rem;align-items:center;padding:.3rem 0;border-bottom:1px solid #eef2f4;font-size:.88rem}
+.bar{display:flex;height:.9rem;border-radius:.3rem;overflow:hidden;background:#eef2f4}.bar span{display:block;height:100%}
+.theme{border:1px solid var(--line);border-left:.35rem solid var(--teal);border-radius:.6rem;padding:.9rem 1rem;margin-bottom:.8rem;background:#fff}
+.theme.other{border-left-color:#c9a227}
+.theme h3{margin:0 0 .4rem;font-size:1rem;color:var(--navy)}
+.theme ul{margin:0 0 .5rem;padding-left:1.1rem}.theme li{margin:.2rem 0}
+.flag{display:inline-block;font-size:.72rem;font-weight:bold;background:#fde9dc;color:#9a3b12;border-radius:.3rem;padding:0 .35rem;margin-left:.3rem}
+.resp{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:.6rem;background:#f5f9fc;border-radius:.5rem;padding:.6rem .7rem}
+@media(max-width:700px){.resp,.dim{grid-template-columns:1fr}}
+details summary{cursor:pointer;color:var(--navy);font-weight:bold}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+iframe{width:100%;height:800px;border:1px solid var(--line);border-radius:.8rem;background:#fff}
+textarea.out{min-height:7rem;font-family:Consolas,monospace;font-size:.8rem;display:none;margin-top:.6rem}
 footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
+#work{display:none}
 </style>
 </head>
 <body>
 <header class="top">
   <h1>Module Evaluation Tool</h1>
-  <p>Turn ML module evaluation exports into themes, actions and a Canvas page. Files are read in your browser and are not uploaded anywhere.</p>
+  <p>Turn your ML module evaluation into a Canvas feedback page in a few minutes. Files are read in your browser and never uploaded.</p>
 </header>
-<nav class="steps" id="steps">
-  <button data-p="1" class="on">1. Upload</button>
-  <button data-p="2" disabled>2. Summary</button>
-  <button data-p="3" disabled>3. Comments &amp; themes</button>
-  <button data-p="4" disabled>4. Actions</button>
-  <button data-p="5" disabled>5. Canvas page</button>
-</nav>
 <main>
+<div class="card">
+  <h2><span class="num">1</span>Add the two ML spreadsheets</h2>
+  <div class="drop" id="drop"><strong>Drop both .xlsx files here</strong> <span class="muted">or click to choose</span><input type="file" id="file" accept=".xlsx" multiple hidden></div>
+  <p class="small" id="fileStatus"></p>
+  <div id="modRow" style="display:none"><label class="f">Module</label><select id="moduleSel"></select></div>
+</div>
 
-<section class="panel on" id="p1">
-  <div class="card">
-    <h2>Upload the evaluation files</h2>
-    <p class="muted">Download the quantitative and qualitative module evaluation spreadsheets from ML and add both here. You can select them together; the tool works out which is which.</p>
-    <div class="drop" id="drop"><strong>Drop the .xlsx files here</strong><br><span class="muted">or click to choose</span><input type="file" id="file" accept=".xlsx" multiple hidden></div>
-    <div id="fileStatus" style="margin-top:1rem"></div>
-  </div>
-  <div class="card" id="moduleCard" style="display:none">
-    <h2>Choose the module</h2>
-    <select id="moduleSel"></select>
-    <p class="muted" id="moduleInfo"></p>
-    <button class="btn" id="go2">Continue to summary</button>
-  </div>
-</section>
+<div id="work">
+<div class="card">
+  <h2><span class="num">2</span>At a glance</h2>
+  <div class="stats" id="stats"></div>
+  <div id="dims"></div>
+  <p class="muted small" style="margin:.5rem 0 0">Green is Excellent/Good (or agree), grey is Satisfactory/neutral, red is Unsatisfactory (or disagree). Numbers are small, so read the counts rather than the percentages.</p>
+</div>
 
-<section class="panel" id="p2">
-  <div class="grid" id="stats"></div>
-  <div class="card">
-    <h2>Ratings by dimension</h2>
-    <p class="muted">Counts are shown next to percentages. With small numbers of responses, one student can move a percentage a long way, so read the counts first.</p>
-    <div id="dims"></div>
-  </div>
-  <div class="card" id="watch"></div>
-  <button class="btn" data-go="3">Continue to comments</button>
-</section>
+<div class="card">
+  <h2><span class="num">3</span>What students said, and your response</h2>
+  <p class="muted" style="margin-top:0">Every improvement comment is shown, grouped by theme. For each theme, write a short action and say when it will happen. Leave the action blank to keep that theme off the student page; its comments still go in the report.</p>
+  <div id="themes"></div>
+  <details style="margin-top:.6rem"><summary id="posSum">What students liked</summary><ul id="posList" style="margin:.5rem 0 0"></ul></details>
+</div>
 
-<section class="panel" id="p3">
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <div><h2>Comments and themes</h2><p class="muted" style="margin:0">Every comment is listed. Themes are suggested from keywords; add or remove themes on any comment. Comments with no theme are marked for review.</p></div>
-      <button class="btn alt" id="editThemesBtn">Edit themes</button>
-    </div>
-    <div id="themeEditor" style="display:none;margin-top:1rem"></div>
+<div class="card">
+  <h2><span class="num">4</span>Get the page</h2>
+  <div class="row">
+    <button class="btn" id="copyHtml">Copy Canvas page HTML</button>
+    <button class="btn alt" id="dlRep">Download report (all comments)</button>
+    <button class="btn alt" id="copyRep">Copy report HTML</button>
+    <span id="copied" class="muted"></span>
   </div>
-  <div class="grid" id="cstats" style="margin-bottom:1rem"></div>
-  <div class="two">
-    <div class="card themes"><h3>Themes</h3><ul id="themeList"></ul></div>
-    <div>
-      <div class="row" style="margin-bottom:.8rem">
-        <select id="typeFilter" style="width:auto"><option value="all">All comments</option><option value="imp">Improvements only</option><option value="pos">Positives only</option></select>
-      </div>
-      <div id="commentList"></div>
-    </div>
-  </div>
-  <button class="btn" data-go="4">Continue to actions</button>
-</section>
-
-<section class="panel" id="p4">
-  <div class="card">
-    <h2>Actions</h2>
-    <p class="muted">One action has been started for each theme raised in the improvement comments. Write the feedback summary and the action, and say when it will happen. Then check that every improvement comment has a response below.</p>
-    <div id="coverage"></div>
-  </div>
-  <div id="actionList"></div>
-  <button class="btn alt" id="addAction" style="margin-bottom:1.5rem">Add an action</button>
-  <div class="card">
-    <h2>Every improvement comment</h2>
-    <p class="muted">Each comment must be linked to an action or marked as not actioned with a short reason. Reasons are kept in the comment record, not shown to students.</p>
-    <table><thead><tr><th style="width:40%">Comment</th><th>Themes</th><th style="width:30%">Response</th></tr></thead><tbody id="respRows"></tbody></table>
-  </div>
-  <button class="btn" data-go="5">Continue to Canvas page</button>
-</section>
-
-<section class="panel" id="p5">
-  <div id="gate"></div>
-  <div class="card">
-    <h2>Page details</h2>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div><label class="f">Page title</label><input type="text" id="sTitle"></div>
-      <div><label class="f">Subtitle</label><input type="text" id="sSub"></div>
-      <div><label class="f">Signed by</label><input type="text" id="sName"></div>
-      <div><label class="f">Role</label><input type="text" id="sRole" value="Module Leader"></div>
-      <div><label class="f">Heading for current actions</label><input type="text" id="sNow" value="Actions before the end of the module"></div>
-      <div><label class="f">Heading for future actions</label><input type="text" id="sNext"></div>
-    </div>
-    <label class="f">Evaluation summary</label><textarea id="sSummary"></textarea>
-    <label class="f">Context</label><textarea id="sIntro"></textarea>
-    <label class="f">Strengths identified</label><textarea id="sStrengths"></textarea>
-    <label class="f">Closing line</label><textarea id="sClose">Thank you again for your feedback. Further comments are welcome at any point, either in person after a session or by email.</textarea>
-    <h3 style="margin-top:1rem">Module navigation buttons</h3>
-    <p class="muted">Paste the Canvas links for your module. Leave a link blank to hide that button.</p>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))" id="navFields"></div>
-  </div>
-  <div class="card">
-    <h2>Outputs</h2>
-    <div class="row">
-      <button class="btn" id="copyHtml">Copy Canvas HTML</button>
-      <button class="btn alt" id="dlHtml">Download HTML</button>
-      <button class="btn alt" id="copyAnn">Copy announcement text</button>
-      <button class="btn alt" id="dlCsv">Download comment record (CSV)</button>
-      <button class="btn alt" id="copyRec">Copy comment record (for Excel)</button>
-      <button class="btn alt" id="dlRep">Download module report</button>
-      <span id="copied" class="muted"></span>
-    </div>
-    <textarea id="copyBox" style="display:none;margin-top:.8rem;min-height:8rem" readonly></textarea>
-    <p class="muted small">In Canvas, open the page, switch to the HTML editor, paste and save. The comment record lists every comment with its themes, flags and response, for module reports and quality review.</p>
-  </div>
-  <div class="row" style="justify-content:space-between;margin-bottom:.6rem"><h2 style="margin:0">Preview</h2><select id="pvSel" style="width:auto"><option value="page">Canvas page</option><option value="report">Module report</option></select></div>
+  <textarea class="out" id="copyBox" readonly></textarea>
+  <p class="muted small">In Canvas: create a page, open the HTML editor, paste, save. The report lists every comment with its theme and your response, for your records or module report.</p>
+  <details><summary>Page options (optional)</summary>
+    <label class="f">Signed by</label><input type="text" id="sName">
+    <label class="f">What students valued</label><textarea id="sStrengths"></textarea>
+    <label class="f">Opening text</label><textarea id="sSummary"></textarea>
+    <label class="f">Canvas links for the buttons at the top of the page (leave blank to hide)</label>
+    <div id="navFields"></div>
+  </details>
+  <div class="row" style="justify-content:space-between;margin:1rem 0 .5rem"><strong style="color:#003d50">Preview</strong><select id="pvSel" style="width:auto"><option value="page">Canvas page</option><option value="report">Report</option></select></div>
   <iframe id="preview" title="Preview"></iframe>
-</section>
+</div>
+</div>
 </main>
 <footer class="credit">Dr Tommy Bright, Senior Lecturer in Sports Biomechanics, Plymouth Marjon University</footer>
-
 <script id="core">
 // ---------- xlsx reading (no libraries) ----------
 async function inflateRaw(bytes){
@@ -347,7 +257,7 @@ function canvasHtml(o){
   if(now.length)secs.push(sectionHtml('now','Current actions','#8b3556',o.nowHeading,now));
   if(next.length)secs.push(sectionHtml('next-year','Future actions','#0071bc',o.nextHeading,next));
   const body=secs.map((s,i)=>s.replace('__CLOSE__',i===secs.length-1?close:'')).join('\n\n');
-  const intro=[...para(o.summary),...para(o.intro)].map(p=>`            <p style="margin: 0 0 1rem 0;">${p}</p>`).join('\n');
+  const intro=[...para(o.summary),...para(o.intro)].filter(p=>p.trim()).map(p=>`            <p style="margin: 0 0 1rem 0;">${p}</p>`).join('\n');
   return `<article id="main-content" style="font-family: Arial, Helvetica, sans-serif; max-width: 1220px; margin: 0px auto; padding: 1.4rem; background: #f7fbfd; color: #1d1d1b; line-height: 1.58; border-radius: 1rem; border: 2px solid #abd6d9;">
     <header style="background: #003d50; color: #ffffff; padding: 2.6rem 2.1rem; margin-bottom: 0; border-radius: 0.9rem 0.9rem ${navItems?'0 0':'0.9rem 0.9rem'}; border-bottom: 0.4rem solid #00857e;">
         <p style="display: inline-block; background: #ffffff; color: #003d50; padding: 0.4rem 0.9rem; margin: 0 0 0.9rem 0; font-size: 0.88em; border-left: 0.35rem solid #0071bc; border-radius: 0.65rem;"><strong>${esc(o.code)}</strong></p>
@@ -404,253 +314,105 @@ function csvRecord(rows){
   return '﻿'+[['Comment ID','Type','Comment','Themes','Flags','Response','Action timing','Reason (if not actioned)'],...rows].map(r=>r.map(q).join(',')).join('\r\n');
 }
 </script>
-
 <script>
-// ---------- app state & UI ----------
-const S={quant:null,qual:null,ref:null,comments:[],themes:[],ov:{},actions:[],resp:{},filterTheme:'all',seq:0};
+{
+const PHRASE={
+'Feedback on work':'students requested more feedback on their work.',
+'Data collection':'students requested more support with collecting data.',
+'Recap and consolidation':'students requested more opportunities to recap previous sessions.',
+'Assessment guidance':'students requested clearer guidance and more support with the assessments.',
+'Clarity of explanation':'students felt some content could be explained more clearly or broken down further.',
+'Discussion and interaction':'students requested more opportunities to discuss content with each other.',
+'Practical and hands-on work':'students requested more practical, hands-on work.',
+'Pace and time':'students felt some sessions were rushed and would like more time.',
+'Resources and Canvas':'students requested improvements to module resources and Canvas.',
+'Organisation and structure':'students commented on the organisation and structure of the module.',
+'Support and guidance':'students requested more academic support.',
+'Choice and independence':'students commented on choice and independence within the module.',
+'Content and topics':'students commented on the content and topics covered.',
+'Other comments':'students made a number of individual suggestions.'};
+const THEMES=DEFAULT_THEMES.map(([name,kw],i)=>({id:'t'+i,name,kw}));
+const S={quant:null,qual:null,ref:null,groups:[],resp:{}};
 const $=id=>document.getElementById(id);
-S.themes=DEFAULT_THEMES.map(([name,kw],i)=>({id:'t'+i,name,kw}));
-
-function showPanel(n){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p'+n));
-  document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',b.dataset.p==n));
-  if(n==2)renderSummary();if(n==3)renderComments();if(n==4)renderActions();if(n==5)renderOutputs();
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>showPanel(+b.dataset.p));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPanel(+b.dataset.go));
-
-// upload
 const drop=$('drop'),fileIn=$('file');
 drop.onclick=()=>fileIn.click();
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
 drop.ondragleave=()=>drop.classList.remove('over');
-drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');handleFiles(e.dataTransfer.files);};
-fileIn.onchange=()=>handleFiles(fileIn.files);
-async function handleFiles(list){
-  for(const f of list){
-    try{const p=parseExport(await readXlsx(await f.arrayBuffer()));
-      if(!p)throw new Error('no "moduleref" header row found');
-      S[p.kind]=p;S[p.kind].file=f.name;
-    }catch(err){$('fileStatus').insertAdjacentHTML('beforeend',`<div class="warnbox">Couldn't read ${esc(f.name)}: ${esc(err.message)}</div>`);}
-  }
-  renderFileStatus();
-}
-function renderFileStatus(){
-  const line=(k,label)=>S[k]?`<div class="okbox" style="margin-bottom:.4rem">${label}: <strong>${esc(S[k].file)}</strong> (${S[k].records.length} responses across ${new Set(S[k].records.map(r=>r.ref)).size} modules)</div>`:`<div class="warnbox" style="margin-bottom:.4rem">${label}: not added yet</div>`;
-  $('fileStatus').innerHTML=line('quant','Ratings file')+line('qual','Comments file');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files);};
+fileIn.onchange=()=>addFiles(fileIn.files);
+async function addFiles(list){
+  const errs=[];
+  for(const f of list){try{const p=parseExport(await readXlsx(await f.arrayBuffer()));if(!p)throw 0;S[p.kind]=p;}catch(e){errs.push(f.name);}}
+  const st=[S.quant?'<span class="ok">Ratings file added</span>':'<span class="warn">Ratings file still needed</span>',S.qual?'<span class="ok">Comments file added</span>':'<span class="warn">Comments file still needed</span>'];
+  if(errs.length)st.push('<span class="warn">Could not read: '+esc(errs.join(', '))+'</span>');
+  $('fileStatus').innerHTML=st.join(' · ');
   if(!S.quant&&!S.qual)return;
-  const mods={};[S.quant,S.qual].filter(Boolean).forEach(x=>x.records.forEach(r=>{mods[r.ref]=mods[r.ref]||{name:r.name,ml:r.ml};if(!mods[r.ref].ml)mods[r.ref].ml=r.ml;}));
-  $('moduleSel').innerHTML=Object.keys(mods).sort().map(r=>`<option value="${esc(r)}">${esc(r)}: ${esc(mods[r].name)}${mods[r].ml?' ('+esc(mods[r].ml)+')':''}</option>`).join('');
-  $('moduleCard').style.display='block';updateModuleInfo();
+  const mods={};[S.quant,S.qual].filter(Boolean).forEach(x=>x.records.forEach(r=>{if(!mods[r.ref])mods[r.ref]=r;}));
+  $('moduleSel').innerHTML='<option value="">Choose your module…</option>'+Object.keys(mods).sort().map(r=>`<option value="${esc(r)}">${esc(moduleCode(r))}: ${esc(mods[r].name)}${mods[r].ml?' ('+esc(mods[r].ml)+')':''}</option>`).join('');
+  $('modRow').style.display='block';
 }
-$('moduleSel').onchange=updateModuleInfo;
-function updateModuleInfo(){
-  const ref=$('moduleSel').value;
-  const nq=S.quant?S.quant.records.filter(r=>r.ref===ref).length:0,nc=S.qual?S.qual.records.filter(r=>r.ref===ref).length:0;
-  $('moduleInfo').textContent=`${nq} rating responses and ${nc} comment responses for this module.`;
+$('moduleSel').onchange=()=>{if($('moduleSel').value)load($('moduleSel').value);};
+function load(ref){
+  S.ref=ref;S.resp={};
+  const b=S.qual?buildComments(S.qual,ref):{comments:[]};
+  S.comments=b.comments;
+  const imp=S.comments.filter(c=>c.type==='imp'&&!c.nosug);
+  imp.forEach(c=>{const t=autoThemes(c.text,THEMES);c.theme=t.length?THEMES.find(x=>x.id===t[0]).name:'Other comments';});
+  S.comments.filter(c=>c.type==='pos').forEach(c=>{c.themes=autoThemes(c.text,THEMES).map(id=>THEMES.find(x=>x.id===id).name);});
+  const names=[...new Set(imp.map(c=>c.theme))];
+  S.groups=names.map(n=>({name:n,items:imp.filter(c=>c.theme===n)})).sort((a,b)=>(a.name==='Other comments')-(b.name==='Other comments')||b.items.length-a.items.length);
+  S.groups.forEach(g=>S.resp[g.name]={feedback:PHRASE[g.name]||'students commented on '+g.name.toLowerCase()+'.',action:'',timing:'now'});
+  const any=S.quant||S.qual;const rec=any.records.find(r=>r.ref===ref)||{};
+  $('sName').value=rec.ml&&rec.ml.includes(',')?rec.ml.split(',').map(s=>s.trim()).reverse().join(' '):(rec.ml||'');
+  const sm=S.quant?summarise(S.quant,ref):null;S.sm=sm;
+  const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
+  $('sSummary').value=(sm?`Thank you to all students who completed the module evaluation. There were ${sm.n} responses${ov&&ov.n?`, and ${ov.pct}% of respondents agreed that they were satisfied with the module overall`:''}.`:'Thank you to all students who completed the module evaluation.')+' Where possible, changes will be made before the module concludes, and the remaining feedback will inform the module in '+nextYear(ref)+'.';
+  const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug);const cnt={};pos.forEach(c=>c.themes.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(t=>t.toLowerCase());
+  $('sStrengths').value=top.length?'students particularly valued '+top.join(' and ')+'.':'';
+  $('navFields').innerHTML=['Module homepage','Assessment overview','Reading list & resources'].map((l,i)=>`<div class="row" style="margin-bottom:.4rem"><input type="text" id="nl${i}" value="${esc(l)}" style="flex:1 1 180px"><input type="text" id="nu${i}" placeholder="https://marjon.instructure.com/courses/…" style="flex:3 1 300px"></div>`).join('');
+  document.querySelectorAll('#work input,#work textarea').forEach(el=>{if(!el.dataset.g)el.oninput=refresh;});
+  renderGlance(imp.length);renderThemes();refresh();
+  $('work').style.display='block';
 }
-$('go2').onclick=()=>{
-  S.ref=$('moduleSel').value;S.ov={};S.actions=[];S.resp={};S.filterTheme='all';S.settingsFor=null;
-  const b=S.qual?buildComments(S.qual,S.ref):{comments:[],respondents:0};S.comments=b.comments;S.respondents=b.respondents;
-  document.querySelectorAll('#steps button').forEach(x=>x.disabled=false);
-  showPanel(2);
-};
-
-// themes per comment
-function themesOf(c){const o=S.ov[c.id]||{add:[],rem:[]};const set=new Set(autoThemes(c.text,S.themes));o.add.forEach(t=>set.add(t));o.rem.forEach(t=>set.delete(t));return S.themes.filter(t=>set.has(t.id)).map(t=>t.id);}
-function tname(id){const t=S.themes.find(x=>x.id===id);return t?t.name:'';}
-
-// summary
-const SEG_COL={Excellent:'#00625d','Definitely agree':'#00625d',Good:'#4aa79f','Mostly agree':'#4aa79f',Satisfactory:'#c9ced2','Neither agree nor disagree':'#c9ced2',Unsatisfactory:'#c4563a','Mostly disagree':'#d98a6c','Definitely disagree':'#c4563a',Poor:'#d98a6c','Very poor':'#c4563a'};
-function renderSummary(){
-  if(!S.quant){$('stats').innerHTML='<div class="warnbox">No ratings file added, so there is no summary. You can still work with the comments.</div>';$('dims').innerHTML='';$('watch').innerHTML='';return;}
-  const sm=summarise(S.quant,S.ref);S.summary=sm;
-  const ov=sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1];
-  const nImp=S.comments.filter(c=>c.type==='imp').length,nPos=S.comments.filter(c=>c.type==='pos').length;
-  $('stats').innerHTML=`<div class="stat"><b>${sm.n}</b>rating responses</div><div class="stat"><b>${ov?ov.pos+' of '+ov.n:'–'}</b>agreed they were satisfied overall${ov&&ov.n?' ('+ov.pct+'%)':''}</div><div class="stat"><b>${nImp}</b>improvement comments</div><div class="stat"><b>${nPos}</b>positive comments</div>`;
-  const allLevels=[...new Set(sm.dims.flatMap(d=>d.levels))];
-  $('dims').innerHTML=`<div class="legend">${allLevels.map(l=>`<span><i style="background:${SEG_COL[l]||'#999'}"></i>${esc(l)}</span>`).join('')}</div><table><thead><tr><th>Dimension</th><th style="width:45%">Responses</th><th>Positive</th><th>Negative</th></tr></thead><tbody>${sm.dims.map(d=>`<tr><td>${esc(d.name)}</td><td><div class="bar">${d.levels.map(l=>`<span title="${esc(l)}: ${d.counts[l]}" style="width:${100*d.counts[l]/d.n}%;background:${SEG_COL[l]||'#999'}"></span>`).join('')}</div><div class="small muted">${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</div></td><td>${d.pos} of ${d.n} (${d.pct}%)</td><td>${d.neg?'<strong style="color:#b4491a">'+d.neg+'</strong>':'0'}</td></tr>`).join('')}</tbody></table>`;
-  const watch=sm.dims.filter(d=>d.neg>0||d.pct<70).sort((a,b)=>a.pct-b.pct);
-  $('watch').innerHTML=`<h2>Points to look at</h2>`+(watch.length?`<ul>${watch.map(d=>`<li><strong>${esc(d.name)}</strong>: ${d.pos} of ${d.n} positive${d.neg?', '+d.neg+' negative':''}</li>`).join('')}</ul><p class="muted">Check the comments in step 3 for anything that explains these ratings.</p>`:'<p class="muted">No dimension had negative ratings or fell below 70% positive.</p>');
+const COL=l=>POSITIVE.has(l)?'#2f8f6b':NEGATIVE.has(l)?'#c4563a':'#c9ced2';
+function renderGlance(nImp){
+  const sm=S.sm;const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
+  $('stats').innerHTML=`<div class="stat"><b>${sm?sm.n:'–'}</b>responses</div><div class="stat"><b>${ov?ov.pct+'%':'–'}</b>satisfied overall${ov?' ('+ov.pos+' of '+ov.n+')':''}</div><div class="stat"><b>${nImp}</b>improvement comments</div><div class="stat"><b>${S.comments.filter(c=>c.type==='pos'&&!c.nosug).length}</b>positive comments</div>`;
+  $('dims').innerHTML=sm?sm.dims.map(d=>`<div class="dim"><span>${esc(d.name)}</span><div class="bar" title="${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(', ')}">${d.levels.map(l=>`<span style="width:${100*d.counts[l]/d.n}%;background:${COL(l)}"></span>`).join('')}</div><span class="small">${d.pos} of ${d.n} positive${d.neg?`<br><strong class="warn">${d.neg} negative</strong>`:''}</span></div>`).join(''):'<p class="muted">No ratings file added.</p>';
 }
-
-// comments
-function renderComments(){
-  const nUn=S.comments.filter(needsReview).length,nFl=S.comments.filter(c=>c.flags.length).length;
-  $('cstats').innerHTML=`<div class="stat"><b>${S.comments.length}</b>comments in total</div><div class="stat"><b style="color:${nUn?'#b4491a':'inherit'}">${nUn}</b>with no theme (needs review)</div><div class="stat"><b style="color:${nFl?'#b4491a':'inherit'}">${nFl}</b>flagged for a closer look</div>`;
-  const counts=t=>({i:S.comments.filter(c=>c.type==='imp'&&themesOf(c).includes(t)).length,p:S.comments.filter(c=>c.type==='pos'&&themesOf(c).includes(t)).length});
-  const items=[{id:'all',name:'All comments',i:S.comments.filter(c=>c.type==='imp').length,p:S.comments.filter(c=>c.type==='pos').length},{id:'none',name:'Needs review (no theme)',i:S.comments.filter(c=>c.type==='imp'&&needsReview(c)).length,p:S.comments.filter(c=>c.type==='pos'&&needsReview(c)).length},{id:'flag',name:'Flagged',i:S.comments.filter(c=>c.type==='imp'&&c.flags.length).length,p:S.comments.filter(c=>c.type==='pos'&&c.flags.length).length},...S.themes.map(t=>({id:t.id,name:t.name,...counts(t.id)})).filter(t=>t.i+t.p>0).sort((a,b)=>(b.i-a.i)||(b.p-a.p))];
-  $('themeList').innerHTML=items.map(t=>`<li data-t="${t.id}" class="${S.filterTheme===t.id?'on':''}"><span>${esc(t.name)}</span><span class="cnt">${t.i} imp · ${t.p} pos</span></li>`).join('');
-  $('themeList').querySelectorAll('li').forEach(li=>li.onclick=()=>{S.filterTheme=li.dataset.t;renderComments();});
-  const tf=$('typeFilter').value;
-  let list=S.comments.filter(c=>tf==='all'||c.type===tf);
-  if(S.filterTheme==='none')list=list.filter(needsReview);else if(S.filterTheme==='flag')list=list.filter(c=>c.flags.length);else if(S.filterTheme!=='all')list=list.filter(c=>themesOf(c).includes(S.filterTheme));
-  $('commentList').innerHTML=list.length?list.map(c=>{const th=themesOf(c);const auto=new Set(autoThemes(c.text,S.themes));
-    return `<div class="comment ${needsReview(c)?'review':''}"><div><span class="badge ${c.type==='imp'?'b-imp':'b-pos'}">${c.type==='imp'?'Improvement':'Positive'}</span><span class="small muted">${c.id}</span>${c.nosug?'<span class="badge" style="margin-left:.4rem;background:#eef2f4;color:#5b6670">No suggestion made</span>':(th.length?'':'<span class="badge b-rev" style="margin-left:.4rem">Needs review</span>')}${c.flags.map(f=>`<span class="badge b-flag" style="margin-left:.4rem">${esc(f)}</span>`).join('')}</div>
-    <p class="ctext">${esc(c.text)}</p>
-    <div>${th.map(t=>`<span class="chip ${auto.has(t)?'':'man'}">${esc(tname(t))}<button title="Remove theme" data-c="${c.id}" data-rm="${t}">×</button></span>`).join('')}
-    <select class="addTheme" data-c="${c.id}" style="width:auto;font-size:.8rem;padding:.15rem .3rem;margin-top:.25rem"><option value="">+ add theme</option>${S.themes.filter(t=>!th.includes(t.id)).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}<option value="__new">New theme…</option></select></div></div>`;}).join(''):'<p class="muted">No comments here.</p>';
-  $('commentList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const o=S.ov[b.dataset.c]=S.ov[b.dataset.c]||{add:[],rem:[]};o.add=o.add.filter(x=>x!==b.dataset.rm);o.rem.push(b.dataset.rm);renderComments();});
-  $('commentList').querySelectorAll('.addTheme').forEach(s=>s.onchange=()=>{let v=s.value;if(!v)return;
-    if(v==='__new'){v='t'+(S.themes.length+S.seq++)+'n';S.themes.push({id:v,name:'New theme',kw:''});$('themeEditor').style.display='block';setTimeout(()=>{renderThemeEditor();const i=document.querySelector('[data-tn="'+v+'"]');if(i){i.focus();i.select();i.scrollIntoView({block:'center'});}},0);}
-    const o=S.ov[s.dataset.c]=S.ov[s.dataset.c]||{add:[],rem:[]};o.rem=o.rem.filter(x=>x!==v);o.add.push(v);renderComments();});
+function renderThemes(){
+  $('themes').innerHTML=S.groups.length?S.groups.map((g,i)=>{const r=S.resp[g.name];return `<div class="theme ${g.name==='Other comments'?'other':''}"><h3>${esc(g.name)} <span class="muted small">(${g.items.length} comment${g.items.length>1?'s':''})</span></h3>
+  <ul>${g.items.map(c=>`<li>${esc(c.text)}${c.flags.map(f=>`<span class="flag" title="Check before sharing">${esc(f)}</span>`).join('')}</li>`).join('')}</ul>
+  <div class="resp"><div><label class="f" style="margin-top:0">Your action</label><textarea data-g="${i}" data-k="action" placeholder="e.g. a lab report guidance page is now on Canvas.">${esc(r.action)}</textarea>
+  <details class="small" style="margin-top:.3rem"><summary style="font-weight:normal">Edit how this feedback is summarised for students</summary><textarea data-g="${i}" data-k="feedback" style="margin-top:.3rem">${esc(r.feedback)}</textarea></details></div>
+  <div><label class="f" style="margin-top:0">When</label><select data-g="${i}" data-k="timing"><option value="now">This year</option><option value="next">Next year (${esc(nextYear(S.ref))})</option></select></div></div></div>`;}).join(''):'<p class="muted">No improvement comments for this module.</p>';
+  $('themes').querySelectorAll('[data-g]').forEach(el=>{el.value=S.resp[S.groups[el.dataset.g].name][el.dataset.k];el.oninput=el.onchange=()=>{S.resp[S.groups[el.dataset.g].name][el.dataset.k]=el.value;refresh();};});
+  const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug);
+  $('posSum').textContent=`What students liked (${pos.length} comments)`;
+  $('posList').innerHTML=pos.map(c=>`<li>${esc(c.text)}${c.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</li>`).join('');
 }
-$('typeFilter').onchange=renderComments;
-$('editThemesBtn').onclick=()=>{const e=$('themeEditor');const show=e.style.display==='none';e.style.display=show?'block':'none';if(show)renderThemeEditor();};
-function renderThemeEditor(){
-  $('themeEditor').innerHTML=`<p class="muted small">Keywords are separated by commas. A * at the end matches any ending (e.g. <span class="kw">explain*</span> matches explain, explained, explaining). Changes apply straight away; themes you have added or removed by hand on a comment are kept. Where a comment has several themes, the one highest in this list decides which action it is first linked to in step 4.</p><table><thead><tr><th style="width:28%">Theme</th><th>Keywords</th><th></th></tr></thead><tbody>${S.themes.map(t=>`<tr><td><input type="text" data-tn="${t.id}" value="${esc(t.name)}"></td><td><input type="text" class="kw" data-tk="${t.id}" value="${esc(t.kw)}"></td><td><button class="btn alt small" data-td="${t.id}">Delete</button></td></tr>`).join('')}</tbody></table><button class="btn alt small" id="addThemeRow" style="margin-top:.5rem">Add theme</button>`;
-  $('themeEditor').querySelectorAll('[data-tn]').forEach(i=>i.onchange=()=>{S.themes.find(t=>t.id===i.dataset.tn).name=i.value;renderComments();});
-  $('themeEditor').querySelectorAll('[data-tk]').forEach(i=>i.onchange=()=>{S.themes.find(t=>t.id===i.dataset.tk).kw=i.value;renderComments();});
-  $('themeEditor').querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{S.themes=S.themes.filter(t=>t.id!==b.dataset.td);renderThemeEditor();renderComments();});
-  $('addThemeRow').onclick=()=>{S.themes.push({id:'t'+(S.themes.length+S.seq++)+'n',name:'New theme',kw:''});renderThemeEditor();};
+function actions(){return S.groups.filter(g=>S.resp[g.name].action.trim()).map(g=>{const r=S.resp[g.name];const f=r.feedback.trim();return {title:g.name==='Other comments'?'Other suggestions':g.name,feedback:f,action:r.action.trim(),timing:r.timing};});}
+function opts(){return {code:moduleCode(S.ref),title:'Module Evaluation: Student Feedback and Actions',subtitle:'Summary of the module evaluation and the module team’s response',name:$('sName').value,role:'Module Leader',nowHeading:'Actions this year',nextHeading:'Actions for '+nextYear(S.ref),summary:$('sSummary').value,intro:'',strengths:$('sStrengths').value,close:'Thank you again for your feedback. Further comments are welcome at any point, either in person after a session or by email.',nav:[0,1,2].map(i=>({label:$('nl'+i).value,url:$('nu'+i).value})),actions:actions()};}
+function report(){
+  const o=opts(),sm=S.sm,rec=(S.qual||S.quant).records.find(r=>r.ref===S.ref)||{};
+  const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug),nos=S.comments.filter(c=>c.nosug);
+  const n=S.groups.reduce((a,g)=>a+g.items.length,0);
+  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(o.code)} module evaluation report</title><style>@page{size:A4;margin:15mm}body{font:10.5pt/1.45 Arial,sans-serif;color:#1d1d1b;max-width:860px;margin:0 auto;padding:20px}h1{font-size:17pt;color:#003d50;margin:0}h2{font-size:12pt;color:#003d50;border-bottom:2px solid #00857e;padding-bottom:3px;margin:20px 0 8px}h3{font-size:10.5pt;margin:12px 0 3px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9e2e7;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef5f8;font-size:9pt}ul{margin:3px 0 6px;padding-left:18px}.r{background:#f5f9fc;border-left:3px solid #00857e;padding:5px 8px;margin:4px 0 10px}.none{border-left-color:#c9a227}.m{color:#5b6670}</style></head><body>
+<h1>Module evaluation report</h1><p class="m">${esc(o.code)} ${esc(rec.name||'')} (${esc(S.ref)}) · ${esc(rec.ml||'')} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
+<p><strong>All ${n} improvement comments and ${pos.length} positive comments are included in this report.</strong>${nos.length?` ${nos.length} response${nos.length>1?'s':''} made no suggestion.`:''}</p>
+${sm?`<h2>Ratings</h2><table><tr><th>Dimension</th><th>Responses</th><th>Positive</th></tr>${sm.dims.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</td><td>${d.pos} of ${d.n} (${d.pct}%)</td></tr>`).join('')}</table>`:''}
+<h2>Improvement comments and responses</h2>${S.groups.map(g=>{const r=S.resp[g.name];return `<h3>${esc(g.name)} (${g.items.length})</h3><ul>${g.items.map(c=>`<li>${esc(c.text)}${c.flags.length?' <em class="m">['+esc(c.flags.join('; '))+']</em>':''}</li>`).join('')}</ul>${r.action.trim()?`<div class="r"><strong>${r.timing==='now'?'This year':'Next year ('+esc(nextYear(S.ref))+')'}:</strong> ${esc(r.action)}</div>`:'<div class="r none m">No action recorded.</div>'}`;}).join('')}
+<h2>What students liked</h2><ul>${pos.map(c=>`<li>${esc(c.text)}</li>`).join('')}</ul></body></html>`;
 }
-
-// actions
-function improvementComments(){return S.comments.filter(c=>c.type==='imp'&&!c.nosug);}
-const needsReview=c=>!c.nosug&&!themesOf(c).length;
-function ensureActions(){
-  if(S.actions.length)return;
-  const imp=improvementComments();
-  const primary={};imp.forEach(c=>{const th=themesOf(c);const t=S.themes.find(t=>th.includes(t.id));if(t)primary[c.id]=t;});
-  const used=S.themes.map(t=>({t,n:Object.values(primary).filter(x=>x===t).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
-  used.forEach(({t})=>S.actions.push({id:'a'+(S.seq++),theme:t.id,title:t.name,feedback:'',action:'',timing:'now'}));
-  imp.forEach(c=>{if(S.resp[c.id]||!primary[c.id])return;const a=S.actions.find(a=>a.theme===primary[c.id].id);if(a)S.resp[c.id]={type:'action',id:a.id};});
+function refresh(){$('preview').srcdoc=$('pvSel').value==='report'?report():'<!doctype html><html><body style="margin:0;padding:1rem;background:#fff">'+canvasHtml(opts())+'</body></html>';}
+$('pvSel').onchange=refresh;
+function copy(t){const fb=()=>{const b=$('copyBox');b.style.display='block';b.value=t;b.select();$('copied').textContent='Press Ctrl/Cmd + C to copy';};try{navigator.clipboard.writeText(t).then(()=>{$('copyBox').style.display='none';$('copied').textContent='Copied';setTimeout(()=>$('copied').textContent='',2500);},fb);}catch(e){fb();}}
+$('copyHtml').onclick=()=>{if(!actions().length&&!confirmNone())return;copy(canvasHtml(opts()));};
+function confirmNone(){$('copied').textContent='Add at least one action first';return false;}
+$('copyRep').onclick=()=>copy(report());
+$('dlRep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/html'}));a.download=moduleCode(S.ref)+'_module_evaluation_report.html';a.click();};
 }
-function respOk(c){const r=S.resp[c.id];if(!r)return false;if(r.type==='none')return !!(r.reason||'').trim();return S.actions.some(a=>a.id===r.id);}
-function renderActions(){ensureActions();renderCoverage();renderActionCards();renderRespRows();}
-function renderCoverage(){
-  const imp=improvementComments(),done=imp.filter(respOk).length;
-  const emptyActs=S.actions.filter(a=>!a.feedback.trim()||!a.action.trim()).length;
-  const nos=S.comments.filter(c=>c.type==='imp'&&c.nosug).length;
-  $('coverage').innerHTML=`<div class="row" style="justify-content:space-between"><strong>${done} of ${imp.length} improvement comments have a response</strong><span class="muted small">${emptyActs?emptyActs+' action'+(emptyActs>1?'s':'')+' still need text':'All actions written'}</span></div><div class="cov" style="margin-top:.4rem"><span style="width:${imp.length?100*done/imp.length:100}%"></span></div>${nos?`<p class="muted small" style="margin:.4rem 0 0">${nos} further comment${nos>1?'s':''} made no suggestion (e.g. "nothing comes to mind") and ${nos>1?'are':'is'} kept in the comment record.</p>`:''}`;
-}
-function renderActionCards(){
-  const imp=improvementComments();
-  $('actionList').innerHTML=S.actions.map((a,i)=>{const linked=imp.filter(c=>{const r=S.resp[c.id];return r&&r.type==='action'&&r.id===a.id;});
-    return `<div class="card action ${a.timing==='next'?'next':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Action ${i+1}</h3><button class="btn alt small" data-del="${a.id}">Remove</button></div>
-    <div class="grid" style="grid-template-columns:2fr 1fr"><div><label class="f">Heading</label><input type="text" data-a="${a.id}" data-k="title" value="${esc(a.title)}"></div><div><label class="f">When</label><select data-a="${a.id}" data-k="timing"><option value="now" ${a.timing==='now'?'selected':''}>Before the module ends</option><option value="next" ${a.timing==='next'?'selected':''}>Next delivery (${esc(nextYear(S.ref))})</option></select></div></div>
-    <label class="f">Feedback (what students said, in your words)</label><textarea data-a="${a.id}" data-k="feedback" placeholder="e.g. students requested further assessment support, ideally in a single place on Canvas.">${esc(a.feedback)}</textarea>
-    <label class="f">Action (what is being done)</label><textarea data-a="${a.id}" data-k="action" placeholder="e.g. a dedicated guidance page is now available on Canvas.">${esc(a.action)}</textarea>
-    <details style="margin-top:.6rem" ${linked.length?'open':''}><summary class="small" style="cursor:pointer;color:#003d50"><strong>${linked.length} linked comment${linked.length===1?'':'s'}</strong> (read these before writing)</summary><ul class="small">${linked.map(c=>`<li>${esc(c.text)}</li>`).join('')||'<li class="muted">None linked yet. Link comments in the table below, or remove this action.</li>'}</ul></details></div>`;}).join('');
-  $('actionList').querySelectorAll('[data-a]').forEach(el=>{const a=()=>S.actions.find(x=>x.id===el.dataset.a);
-    if(el.tagName==='SELECT')el.onchange=()=>{a().timing=el.value;el.closest('.action').classList.toggle('next',el.value==='next');};
-    else{el.oninput=()=>{a()[el.dataset.k]=el.value;renderCoverage();};if(el.dataset.k==='title')el.onchange=renderRespRows;}});
-  $('actionList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.actions=S.actions.filter(a=>a.id!==b.dataset.del);renderActions();});
-}
-function renderRespRows(){
-  const imp=improvementComments();
-  const opts=c=>{const r=S.resp[c.id]||{};return `<option value="">Choose a response…</option>${S.actions.map((a,i)=>`<option value="${a.id}" ${r.type==='action'&&r.id===a.id?'selected':''}>Action ${i+1}: ${esc(a.title)}</option>`).join('')}<option value="__none" ${r.type==='none'?'selected':''}>Not actioned (give a reason)</option>`;};
-  $('respRows').innerHTML=imp.map(c=>{const r=S.resp[c.id]||{};return `<tr style="${respOk(c)?'':'background:#fff8f3'}"><td>${esc(c.text)}${c.flags.length?'<br>'+c.flags.map(f=>`<span class="badge b-flag">${esc(f)}</span>`).join(''):''}</td><td class="small">${themesOf(c).map(tname).map(esc).join(', ')||'<span class="badge b-rev">Needs review</span>'}</td><td><select data-r="${c.id}">${opts(c)}</select>${r.type==='none'?`<input type="text" data-reason="${c.id}" placeholder="Reason (kept in the record only)" value="${esc(r.reason||'')}" style="margin-top:.3rem">`:''}</td></tr>`;}).join('');
-  $('respRows').querySelectorAll('[data-r]').forEach(s=>s.onchange=()=>{const v=s.value;if(!v)delete S.resp[s.dataset.r];else if(v==='__none')S.resp[s.dataset.r]={type:'none',reason:''};else S.resp[s.dataset.r]={type:'action',id:v};renderActions();});
-  $('respRows').querySelectorAll('[data-reason]').forEach(i=>{i.oninput=()=>{S.resp[i.dataset.reason].reason=i.value;renderCoverage();i.closest('tr').style.background=respOk(improvementComments().find(c=>c.id===i.dataset.reason))?'':'#fff8f3';};});
-}
-$('addAction').onclick=()=>{S.actions.push({id:'a'+(S.seq++),theme:null,title:'New action',feedback:'',action:'',timing:'now'});renderActions();};
-
-// outputs
-const NAV_DEFAULT=['Module homepage','Assessment overview','Reading list & resources'];
-function initSettings(){
-  if(S.settingsFor===S.ref)return;S.settingsFor=S.ref;
-  const code=moduleCode(S.ref);const ml=((S.qual&&S.qual.records.find(r=>r.ref===S.ref))||(S.quant&&S.quant.records.find(r=>r.ref===S.ref))||{}).ml||'';
-  const nm=ml.includes(',')?ml.split(',').map(s=>s.trim()).reverse().join(' '):ml;
-  const sm=S.quant?summarise(S.quant,S.ref):null;const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
-  const pos=S.comments.filter(c=>c.type==='pos');
-  const top=S.themes.map(t=>({t,n:pos.filter(c=>themesOf(c).includes(t.id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.t.name.toLowerCase());
-  $('sTitle').value='Module Evaluation: Student Feedback and Actions';
-  $('sSub').value='Summary of the module evaluation and the module team’s response';
-  $('sName').value=nm;
-  $('sNext').value='Actions for '+nextYear(S.ref);
-  $('sSummary').value=sm?`Thank you to all students who completed the module evaluation. There were ${sm.n} responses${ov&&ov.n?`, and ${ov.pct}% of respondents agreed that they were satisfied with the module overall`:''}.`:'Thank you to all students who completed the module evaluation.';
-  $('sIntro').value='Not all suggested changes can be implemented this year. Where possible, changes will be made before the module concludes, and the remaining feedback will inform the delivery of the module in '+nextYear(S.ref)+'.';
-  $('sStrengths').value=top.length?`students particularly valued ${top.join(' and ')}. [Edit this to describe the strengths in your own words.]`:'';
-  $('navFields').innerHTML=NAV_DEFAULT.map((l,i)=>`<div><label class="f">Button ${i+1} label</label><input type="text" id="nl${i}" value="${esc(l)}"><label class="f">Button ${i+1} link</label><input type="text" id="nu${i}" placeholder="https://marjon.instructure.com/courses/…"></div>`).join('');
-  $('p5').querySelectorAll('input,textarea').forEach(el=>el.oninput=refreshPreview);
-}
-function pageOpts(){
-  return {code:moduleCode(S.ref),title:$('sTitle').value,subtitle:$('sSub').value,name:$('sName').value,role:$('sRole').value,nowHeading:$('sNow').value,nextHeading:$('sNext').value,summary:$('sSummary').value,intro:$('sIntro').value,strengths:$('sStrengths').value,close:$('sClose').value,
-    nav:[0,1,2].map(i=>({label:$('nl'+i).value,url:$('nu'+i).value})),actions:S.actions.filter(a=>a.feedback.trim()&&a.action.trim())};
-}
-function gateIssues(){
-  const imp=improvementComments(),miss=imp.filter(c=>!respOk(c)).length,empty=S.actions.filter(a=>!a.feedback.trim()||!a.action.trim()).length;
-  const used=new Set(Object.values(S.resp).filter(r=>r.type==='action').map(r=>r.id));
-  const unused=S.actions.filter(a=>!used.has(a.id)&&!(a.feedback.trim()&&a.action.trim())).length;
-  const out=[];if(miss)out.push(`${miss} improvement comment${miss>1?'s have':' has'} no response yet (step 4).`);
-  if(empty)out.push(`${empty} action${empty>1?'s are':' is'} missing feedback or action text (step 4). Remove any you don't need.`);
-  if(/\[Edit this/.test($('sStrengths').value))out.push('The strengths text still contains the placeholder note.');
-  return out;
-}
-function renderOutputs(){initSettings();refreshPreview();}
-function refreshPreview(){
-  const issues=gateIssues();
-  $('gate').innerHTML=issues.length?`<div class="warnbox" style="margin-bottom:1rem"><strong>Not ready to publish yet.</strong><ul style="margin:.4rem 0 0">${issues.map(i=>'<li>'+esc(i)+'</li>').join('')}</ul></div>`:'<div class="okbox" style="margin-bottom:1rem"><strong>Every comment has a response.</strong> The page is ready to copy into Canvas.</div>';
-  ['copyHtml','dlHtml','copyAnn'].forEach(id=>$(id).disabled=issues.length>0);
-  $('preview').srcdoc=$('pvSel').value==='report'?reportHtml():'<!doctype html><html><body style="margin:0;padding:1rem;background:#fff">'+canvasHtml(pageOpts())+'</body></html>';
-}
-function copy(text){const fb=()=>{const b=$('copyBox');b.style.display='block';b.value=text;b.focus();b.select();$('copied').textContent='Copy the selected text below (Ctrl/Cmd + C)';};try{navigator.clipboard.writeText(text).then(()=>{$('copyBox').style.display='none';$('copied').textContent='Copied';setTimeout(()=>$('copied').textContent='',2500);},fb);}catch(e){fb();}}
-function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-$('copyHtml').onclick=()=>copy(canvasHtml(pageOpts()));
-$('dlHtml').onclick=()=>download(moduleCode(S.ref)+'_module_evaluation_page.html',canvasHtml(pageOpts()),'text/html');
-$('copyAnn').onclick=()=>copy(announcementText(pageOpts()));
-function recordRows(){
-  return S.comments.map(c=>{const r=S.resp[c.id];const a=r&&r.type==='action'?S.actions.find(x=>x.id===r.id):null;
-    return [c.id,c.type==='imp'?'Improvement':'Positive',c.text,themesOf(c).map(tname).join('; '),c.flags.join('; '),c.type==='pos'?'':c.nosug?'No suggestion made':(a?a.title:(r&&r.type==='none'?'Not actioned':'No response')),a?(a.timing==='now'?'Before module ends':'Next delivery '+nextYear(S.ref)):'',r&&r.type==='none'?r.reason:''];});
-}
-function reportHtml(){
-  const o=pageOpts(),ref=S.ref,code=moduleCode(ref);
-  const recs=(S.qual||S.quant).records.filter(r=>r.ref===ref);const name=(recs[0]||{}).name||'',ml=(recs[0]||{}).ml||'';
-  const sm=S.quant?summarise(S.quant,ref):null;
-  const imp=improvementComments();const nos=S.comments.filter(c=>c.type==='imp'&&c.nosug);
-  const linked=a=>imp.filter(c=>{const r=S.resp[c.id];return r&&r.type==='action'&&r.id===a.id;});
-  const none=imp.filter(c=>(S.resp[c.id]||{}).type==='none');
-  const flagged=S.comments.filter(c=>c.flags.length);
-  const tRows=S.themes.map(t=>({t,i:imp.filter(c=>themesOf(c).includes(t.id)).length,p:S.comments.filter(c=>c.type==='pos'&&themesOf(c).includes(t.id)).length})).filter(x=>x.i+x.p).sort((a,b)=>(b.i-a.i)||(b.p-a.p));
-  const done=imp.filter(respOk).length;
-  const timing=a=>a.timing==='now'?'Before the module ends':'Next delivery ('+nextYear(ref)+')';
-  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(code)} module evaluation report</title><style>
-@page{size:A4;margin:16mm 14mm}
-body{font:10.5pt/1.45 Arial,Helvetica,sans-serif;color:#1d1d1b;margin:0;padding:24px;max-width:900px}
-h1{font-size:18pt;color:#003d50;margin:0 0 4px}h2{font-size:12.5pt;color:#003d50;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #00857e}
-h3{font-size:11pt;margin:0 0 4px;color:#003d50}
-.meta{color:#5b6670;margin:0 0 14px}
-table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #d9e2e7;padding:5px 7px;text-align:left;vertical-align:top}
-th{background:#eef5f8;color:#003d50;font-size:9pt}td.n,th.n{text-align:right;white-space:nowrap}
-.keys{display:flex;gap:10px;flex-wrap:wrap}.key{flex:1 1 140px;border:1px solid #d9e2e7;border-radius:6px;padding:8px 10px}.key b{display:block;font-size:16pt;color:#003d50}
-.act{border:1px solid #d9e2e7;border-left:4px solid #00857e;border-radius:6px;padding:9px 12px;margin:8px 0;break-inside:avoid}.act.next{border-left-color:#0071bc}
-.act ul{margin:4px 0 0;padding-left:18px;color:#3d4048}.tag{font-size:8.5pt;font-weight:bold;color:#5b6670;text-transform:uppercase;letter-spacing:.04em}
-.ok{background:#eef8f2;border:1px solid #b5dcc4;padding:7px 10px;border-radius:6px}.warn{background:#fff8f3;border:1px solid #f0c9b0;padding:7px 10px;border-radius:6px}
-.small{font-size:9pt;color:#5b6670}
-</style></head><body>
-<h1>Module evaluation report</h1>
-<p class="meta"><strong>${esc(code)} ${esc(name)}</strong> (${esc(ref)})<br>Module leader: ${esc(ml)} · Report produced ${esc(today)}</p>
-<div class="keys">
-<div class="key"><b>${sm?sm.n:'–'}</b>rating responses</div>
-${sm?(()=>{const ov=sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1];return `<div class="key"><b>${ov.pos} of ${ov.n}</b>satisfied overall (${ov.pct}%)</div>`;})():''}
-<div class="key"><b>${imp.length+nos.length}</b>improvement comments</div>
-<div class="key"><b>${S.comments.filter(c=>c.type==='pos').length}</b>positive comments</div>
-</div>
-<p class="${done===imp.length?'ok':'warn'}" style="margin-top:10px">${done===imp.length?`All ${imp.length} improvement comments have a recorded response`:`${done} of ${imp.length} improvement comments have a recorded response`}${nos.length?`; ${nos.length} further comment${nos.length>1?'s':''} made no suggestion`:''}.</p>
-${sm?`<h2>1. Ratings by dimension</h2><table><thead><tr><th style="width:34%">Dimension</th><th>Responses</th><th class="n">Positive</th><th class="n">Negative</th></tr></thead><tbody>${sm.dims.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</td><td class="n">${d.pos} of ${d.n} (${d.pct}%)</td><td class="n">${d.neg||0}</td></tr>`).join('')}</tbody></table><p class="small">Positive = Excellent or Good (Definitely or Mostly agree for overall satisfaction). Counts are small, so individual responses move percentages considerably.</p>`:''}
-<h2>2. Themes in student comments</h2>
-<table><thead><tr><th>Theme</th><th class="n">Improvement comments</th><th class="n">Positive comments</th></tr></thead><tbody>${tRows.map(x=>`<tr><td>${esc(x.t.name)}</td><td class="n">${x.i||''}</td><td class="n">${x.p||''}</td></tr>`).join('')}</tbody></table>
-<p class="small">A comment can sit under more than one theme, so columns do not sum to the number of comments.</p>
-${o.strengths.trim()?`<p><strong>Strengths identified:</strong> ${esc(o.strengths)}</p>`:''}
-<h2>3. Actions and the comments behind them</h2>
-${S.actions.map((a,i)=>{const L=linked(a);return `<div class="act ${a.timing==='next'?'next':''}"><span class="tag">Action ${i+1} · ${esc(timing(a))} · ${L.length} comment${L.length===1?'':'s'}</span><h3>${esc(a.title)}</h3><p style="margin:2px 0"><strong>Feedback:</strong> ${esc(a.feedback)}</p><p style="margin:2px 0"><strong>Action:</strong> ${esc(a.action)}</p>${L.length?`<ul>${L.map(c=>`<li>${esc(c.text)} <span class="small">(${c.id})</span></li>`).join('')}</ul>`:''}</div>`;}).join('')}
-<h2>4. Comments not actioned</h2>
-${none.length?`<table><thead><tr><th>Comment</th><th>Reason</th></tr></thead><tbody>${none.map(c=>`<tr><td>${esc(c.text)}</td><td>${esc(S.resp[c.id].reason)}</td></tr>`).join('')}</tbody></table>`:'<p>None. Every improvement comment is linked to an action.</p>'}
-${nos.length?`<p class="small">Comments making no suggestion: ${nos.map(c=>'"'+esc(c.text)+'"').join('; ')}</p>`:''}
-<h2>5. Flagged comments</h2>
-${flagged.length?`<table><thead><tr><th>Comment</th><th>Flag</th></tr></thead><tbody>${flagged.map(c=>`<tr><td>${esc(c.text)}</td><td>${esc(c.flags.join('; '))}</td></tr>`).join('')}</tbody></table><p class="small">Flags mark sensitive wording or possible names so they are checked before anything is shared. They are not a judgement on the comment.</p>`:'<p>No comments were flagged.</p>'}
-<h2>6. Full comment record</h2>
-<table><thead><tr><th>ID</th><th>Type</th><th style="width:45%">Comment</th><th>Themes</th><th>Response</th></tr></thead><tbody>${recordRows().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table>
-</body></html>`;
-}
-$('pvSel').onchange=refreshPreview;
-$('dlRep').onclick=()=>download(moduleCode(S.ref)+'_module_evaluation_report.html',reportHtml(),'text/html');
-const REC_HEAD=['Comment ID','Type','Comment','Themes','Flags','Response','Action timing','Reason (if not actioned)'];
-$('dlCsv').onclick=()=>download(moduleCode(S.ref)+'_comment_record.csv',csvRecord(recordRows()),'text/csv');
-$('copyRec').onclick=()=>copy([REC_HEAD,...recordRows()].map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n'));
 </script>
 </body>
 </html>
