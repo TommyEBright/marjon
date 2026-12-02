@@ -65,6 +65,14 @@ label.f{display:block;font-weight:bold;font-size:.82rem;color:var(--navy);margin
 .wchip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:1rem;padding:.12rem .6rem;margin:.15rem .2rem .15rem 0;font-size:.85rem}
 .wchip small{color:var(--muted)}
 @media(max-width:720px){.words{grid-template-columns:1fr}}
+.headline{background:#eef6f6;border:1px solid #cfe5e3;border-left:.35rem solid var(--teal);border-radius:.6rem;padding:.8rem 1rem;margin-bottom:1rem;font-size:.95rem}
+.headline p{margin:.2rem 0}
+table.ov{border-collapse:collapse;width:100%;font-size:.86rem}
+table.ov th,table.ov td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+table.ov th{color:var(--navy);font-size:.78rem;background:var(--soft);cursor:pointer;white-space:nowrap}
+table.ov tr.r{cursor:pointer}table.ov tr.r:hover td{background:#f2f8fa}
+table.ov td.n{text-align:right;white-space:nowrap}
+.ovwrap{overflow-x:auto;margin-top:.6rem}
 details summary{cursor:pointer;color:var(--navy);font-weight:bold}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 iframe{width:100%;height:820px;border:1px solid var(--line);border-radius:.8rem;background:#fff}
@@ -93,7 +101,8 @@ footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5re
   <div class="body">
     <div class="drop" id="drop" role="button" tabindex="0"><strong>Drop both .xlsx files here</strong><br><span class="muted">or click to choose them (the ratings file and the comments file)</span><input type="file" id="file" accept=".xlsx" multiple hidden></div>
     <p class="small" id="fileStatus" style="margin:.6rem 0 0"></p>
-    <div id="modRow" style="display:none"><label class="f" for="moduleSel">Module</label><select id="moduleSel"></select></div>
+    <div id="modRow" style="display:none"><label class="f" for="moduleSel">Module</label><select id="moduleSel"></select>
+    <details id="ovBox" style="margin-top:.9rem"><summary>Overview of all modules (for programme coordinators and subject area leads)</summary><p class="muted small" style="margin:.5rem 0 0">Every module in the uploaded files. Click a column heading to sort, or a row to open that module.</p><div class="ovwrap" id="ov"></div></details></div>
   </div>
 </section>
 
@@ -101,6 +110,7 @@ footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5re
 <section class="card" data-sec="Ratings">
   <header><h2><span class="num">2</span>Ratings at a glance</h2></header>
   <div class="body">
+    <div class="headline" id="headline"></div>
     <div class="stats" id="stats"></div>
     <div id="dims"></div>
     <div class="legend"><span style="--c:#2f8f6b">Excellent / Good (agree)</span><span style="--c:#c9ced2">Satisfactory (neutral)</span><span style="--c:#c4563a">Unsatisfactory (disagree)</span></div>
@@ -121,6 +131,9 @@ footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5re
 <section class="card" data-sec="Publishing">
   <header><h2><span class="num">4</span>Publish to Canvas</h2></header>
   <div class="body">
+    <label class="f" for="mab" style="margin-top:0">Paragraph for your module report (MAB/PAB)</label>
+    <textarea id="mab" style="min-height:9rem"></textarea>
+    <div class="row" style="margin:.5rem 0 1.2rem"><button class="btn alt" id="copyMab">Copy paragraph</button><button class="btn alt" id="resetMab">Rebuild from latest actions</button><span id="mabStat" class="muted small" role="status"></span></div>
     <div class="row">
       <button class="btn" id="copyHtml">Copy Canvas page HTML</button>
       <button class="btn alt" id="dlRep">Download report</button>
@@ -437,7 +450,7 @@ async function addFiles(list){
   step(1);
   const mods={};[S.quant,S.qual].filter(Boolean).forEach(x=>x.records.forEach(r=>{if(!mods[r.ref])mods[r.ref]=r;}));
   $('moduleSel').innerHTML='<option value="">Choose your module…</option>'+Object.keys(mods).sort().map(r=>`<option value="${esc(r)}">${esc(moduleCode(r))}: ${esc(mods[r].name)}${mods[r].ml?' ('+esc(mods[r].ml)+')':''}</option>`).join('');
-  $('modRow').style.display='block';
+  $('modRow').style.display='block';renderOverview();
 }
 $('moduleSel').onchange=()=>{if($('moduleSel').value)load($('moduleSel').value);};
 function load(ref){
@@ -456,11 +469,11 @@ function load(ref){
   const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
   $('sSummary').value=(sm?`Thank you to all students who completed the module evaluation. There were ${sm.n} responses${ov&&ov.n?`, and ${ov.pct}% of respondents agreed that they were satisfied with the module overall`:''}.`:'Thank you to all students who completed the module evaluation.')+' Where possible, changes will be made before the module concludes, and the remaining feedback will inform the module in '+nextYear(ref)+'.';
   const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug);const cnt={};pos.forEach(c=>c.themes.forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(t=>t.toLowerCase());
+  const top=Object.keys(cnt).filter(t=>t!=='Content and topics').sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(t=>t.toLowerCase());
   $('sStrengths').value=top.length?'students particularly valued '+top.join(' and ')+'.':'';
   $('navFields').innerHTML=['Module homepage','Assessment overview','Reading list & resources'].map((l,i)=>`<div class="row" style="margin-bottom:.4rem"><input type="text" id="nl${i}" value="${esc(l)}" style="flex:1 1 180px" aria-label="Button ${i+1} label"><input type="text" id="nu${i}" placeholder="https://marjon.instructure.com/courses/…" style="flex:3 1 300px" aria-label="Button ${i+1} link"></div>`).join('');
   ['sName','sStrengths','sSummary','nl0','nl1','nl2','nu0','nu1','nu2'].forEach(id=>$(id).oninput=refresh);
-  renderWords(imp);
+  renderWords(imp);mabEdited=false;
   renderGlance(imp.length);renderThemes();refresh();step(2);
   $('work').style.display='block';
 }
@@ -470,6 +483,54 @@ function renderWords(imp){
   $('words').innerHTML=`<div><h4>Words students used most in improvement comments</h4>${chips(tw,true)}${tp.length?`<h4 style="margin-top:.6rem">Common phrases</h4>${chips(tp,true)}`:''}<p class="muted small" style="margin:.4rem 0 0">Number = how many comments use the word.</p></div>
   <div><h4>Words that stand out for this module</h4>${ds.length?chips(ds,false):'<span class="muted small">Not enough modules in the file to compare.</span>'}<p class="muted small" style="margin:.4rem 0 0">Words used more in this module's comments than across the rest of the subject.</p></div>`;
 }
+function moduleRows(){
+  const mods={};[S.quant,S.qual].filter(Boolean).forEach(x=>x.records.forEach(r=>{if(!mods[r.ref])mods[r.ref]={ref:r.ref,name:r.name,ml:r.ml};}));
+  return Object.values(mods).map(m=>{const o={...m,code:moduleCode(m.ref),n:0,sat:null,low:'',lowPct:null,top:'',topN:0,nImp:0};
+    if(S.quant){const sm=summarise(S.quant,m.ref);o.n=sm.n;if(sm.n){const ov=sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1];o.sat=ov.pct;const rest=sm.dims.filter(d=>d!==ov&&d.n);const lo=rest.sort((a,b)=>a.pct-b.pct)[0];if(lo){o.low=lo.name.replace(/^Module /,'');o.lowPct=lo.pct;}}}
+    if(S.qual){const imp=buildComments(S.qual,m.ref).comments.filter(c=>c.type==='imp'&&!c.nosug);o.nImp=imp.length;const c={};imp.forEach(x=>{const t=autoThemes(x.text,THEMES);if(t.length){const nm=tname(t[0]);c[nm]=(c[nm]||0)+1;}});const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(k){o.top=k;o.topN=c[k];}}
+    return o;});
+}
+let OV_SORT={k:'code',d:1};
+function renderOverview(){
+  const rows=moduleRows();const k=OV_SORT.k,d=OV_SORT.d;
+  rows.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*d;});
+  const H=[['code','Module'],['ml','Module leader'],['n','Responses'],['sat','Satisfied overall'],['lowPct','Lowest-rated area'],['nImp','Improvement comments'],['topN','Most common request']];
+  $('ov').innerHTML=`<table class="ov"><thead><tr>${H.map(([key,l])=>`<th data-k="${key}">${l}${OV_SORT.k===key?(OV_SORT.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="r" data-ref="${esc(r.ref)}"><td><strong>${esc(r.code)}</strong><br><span class="muted small">${esc(r.name)}</span></td><td>${esc(r.ml)}</td><td class="n">${r.n||'–'}</td><td class="n">${r.sat==null?'–':r.sat+'%'}</td><td>${r.low?(r.lowPct===100?'<span class="muted">All areas 100%</span>':esc(r.low)+' <span class="muted">('+r.lowPct+'%)</span>'):'–'}</td><td class="n">${r.nImp||'–'}</td><td>${r.top?esc(r.top)+' <span class="muted">('+r.topN+')</span>':(r.nImp?'<span class="muted">No common theme</span>':'–')}</td></tr>`).join('')}</tbody></table>`;
+  $('ov').querySelectorAll('th').forEach(th=>th.onclick=()=>{OV_SORT=OV_SORT.k===th.dataset.k?{k:th.dataset.k,d:-OV_SORT.d}:{k:th.dataset.k,d:th.dataset.k==='code'||th.dataset.k==='ml'?1:-1};renderOverview();});
+  $('ov').querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>{$('moduleSel').value=tr.dataset.ref;load(tr.dataset.ref);document.getElementById('work').scrollIntoView({behavior:'smooth'});});
+}
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const joinList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function headlineHtml(){
+  const sm=S.sm,ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
+  const g=S.groups.filter(x=>x.name!=='Other comments').slice(0,2);
+  const parts=[];
+  if(sm)parts.push(`<p><strong>${sm.n} responses${ov&&ov.n?`, ${ov.pct}% satisfied overall`:''}.</strong></p>`);
+  if(g.length)parts.push(`<p><strong>Students most want:</strong> ${g.map(x=>lc(x.name)+` (${x.items.length} comment${x.items.length>1?'s':''})`).join(' and ')}.</p>`);
+  if($('sStrengths').value.trim())parts.push(`<p><strong>They valued:</strong> ${esc($('sStrengths').value.replace(/^students (particularly )?valued /i,'').replace(/\.$/,''))}.</p>`);
+  return parts.join('');
+}
+function mabText(){
+  const sm=S.sm,rec=(S.qual||S.quant).records.find(r=>r.ref===S.ref)||{};
+  const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
+  const P=[];
+  if(sm&&sm.n){let t=`The module evaluation for ${moduleCode(S.ref)} received ${sm.n} responses, with ${ov.pct}% of respondents (${ov.pos} of ${ov.n}) agreeing that they were satisfied with the module overall.`;
+    const rest=sm.dims.filter(d=>d!==ov&&d.n).sort((a,b)=>b.pct-a.pct);
+    if(rest.length>1){const hi=rest[0],lo=rest[rest.length-1];t+=` Ratings were highest for ${hi.name.replace(/^Module /,'').toLowerCase()} (${hi.pct}% positive) and lowest for ${lo.name.replace(/^Module /,'').toLowerCase()} (${lo.pct}% positive${lo.neg?`, with ${lo.neg} unsatisfactory rating${lo.neg>1?'s':''}`:''}).`;}
+    P.push(t);}
+  const str=$('sStrengths').value.trim();
+  const g=S.groups.filter(x=>x.name!=='Other comments');
+  let t2=str?str.charAt(0).toUpperCase()+str.slice(1):'';
+  if(g.length){const top=g.slice(0,3).map(x=>`${lc(x.name)} (${x.items.length} comment${x.items.length>1?'s':''})`);t2+=(t2?' ':'')+`In the free-text comments, the most common requests related to ${joinList(top)}.`;}
+  if(t2)P.push(t2);
+  const now=actions().filter(a=>a.timing==='now').map(a=>a.action.replace(/\.$/,'')),next=actions().filter(a=>a.timing==='next').map(a=>a.action.replace(/\.$/,''));
+  const t3=[];if(now.length)t3.push(`In response, ${now.length>1?now.map((a,i)=>i?a:a).join('; '):now[0]}.`);
+  if(next.length)t3.push(`For ${nextYear(S.ref)}, ${next.join('; ')}.`);
+  if(t3.length)P.push(t3.join(' '));
+  return P.join('\n\n');
+}
+let mabEdited=false;
+function updateMab(force){if(force||!mabEdited){$('mab').value=mabText();mabEdited=false;}}
 const COL=l=>POSITIVE.has(l)?'#2f8f6b':NEGATIVE.has(l)?'#c4563a':'#c9ced2';
 const ci=(k,n)=>wilson(k,n).map(x=>Math.round(100*x)).join('–')+'%';
 function renderGlance(nImp){
@@ -501,10 +562,14 @@ function report(){
 <p><strong>All ${n} improvement comments and ${pos.length} positive comments are included in this report.</strong>${nos.length?` ${nos.length} response${nos.length>1?'s':''} made no suggestion.`:''}</p>
 ${sm?`<h2>Ratings</h2><table><tr><th>Dimension</th><th>Responses</th><th>Positive</th></tr>${sm.dims.map(d=>{const b=S.bench.find(x=>x.name===d.name);return `<tr><td>${esc(d.name)}</td><td>${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</td><td>${d.pos} of ${d.n} (${d.pct}%)</td></tr>`;}).join('')}</table><p class="m" style="font-size:9pt">Positive = Excellent or Good (Definitely or Mostly agree for overall satisfaction).</p>`:''}
 <h2>Improvement comments and responses</h2>${S.tw&&S.tw.length?`<p><strong>Most used words:</strong> ${S.tw.map(x=>esc(x[0])+' ('+x[1]+')').join(', ')}${S.ds&&S.ds.length?`<br><strong>Distinctive to this module:</strong> ${S.ds.map(x=>esc(x[0])).join(', ')}`:''}</p>`:''}${S.groups.map(g=>{const r=S.resp[g.name];return `<h3>${esc(g.name)} (${g.items.length})</h3><ul>${g.items.map(c=>`<li>${esc(c.text)}${c.also.length?' <span class="m">(also: '+esc(c.also.join(', '))+')</span>':''}${c.flags.length?' <em class="m">['+esc(c.flags.join('; '))+']</em>':''}</li>`).join('')}</ul>${r.action.trim()?`<div class="r"><strong>${r.timing==='now'?'This year':'Next year ('+esc(nextYear(S.ref))+')'}:</strong> ${esc(r.action)}</div>`:'<div class="r none m">No action recorded.</div>'}`;}).join('')}
+<h2>Summary paragraph for the module report</h2>${esc($('mab').value).split(/\n\s*\n/).map(p=>'<p>'+p+'</p>').join('')}
 <h2>What students liked</h2><ul>${pos.map(c=>`<li>${esc(c.text)}</li>`).join('')}</ul></body></html>`;
 }
-function refresh(){$('preview').srcdoc=$('pvSel').value==='report'?report():'<!doctype html><html><body style="margin:0;padding:1rem;background:#fff">'+canvasHtml(opts())+'</body></html>';}
+function refresh(){if(S.ref){$('headline').innerHTML=headlineHtml();updateMab();}$('preview').srcdoc=$('pvSel').value==='report'?report():'<!doctype html><html><body style="margin:0;padding:1rem;background:#fff">'+canvasHtml(opts())+'</body></html>';}
 $('pvSel').onchange=refresh;
+$('mab').oninput=()=>{mabEdited=true;};
+$('resetMab').onclick=()=>{updateMab(true);$('mabStat').textContent='Rebuilt';setTimeout(()=>$('mabStat').textContent='',2000);};
+$('copyMab').onclick=()=>copy($('mab').value,'copyBox','mabStat');
 function copy(t,box,stat){const fb=()=>{const b=$(box);b.style.display='block';b.value=t;b.select();$(stat).textContent='Press Ctrl/Cmd + C to copy';};try{navigator.clipboard.writeText(t).then(()=>{$(box).style.display='none';$(stat).textContent='Copied';setTimeout(()=>$(stat).textContent='',2500);},fb);}catch(e){fb();}}
 $('copyHtml').onclick=()=>{if(!actions().length){$('copied').textContent='Add at least one action first';return;}copy(canvasHtml(opts()),'copyBox','copied');step(4);};
 $('copyRep').onclick=()=>copy(report(),'copyBox','copied');
