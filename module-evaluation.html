@@ -3,96 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Module Evaluation Tool</title>
+<title>Module Evaluation Tool | Plymouth Marjon University</title>
 <style>
-:root{--navy:#003d50;--teal:#00857e;--blue:#0071bc;--plum:#8b3556;--ink:#1d1d1b;--muted:#5b6670;--line:#d9e2e7;--bg:#f4f8fa}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-header.top{background:var(--navy);color:#fff;padding:1.2rem 2rem;border-bottom:.35rem solid var(--teal)}
-header.top h1{margin:0;font-size:1.45rem}header.top p{margin:.2rem 0 0;opacity:.85;font-size:.9rem}
-main{max-width:1000px;margin:0 auto;padding:1.5rem 1.5rem 4rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;margin-bottom:1rem}
-h2{color:var(--navy);margin:0 0 .3rem;font-size:1.2rem}
-.num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.9rem;margin-right:.5rem;vertical-align:1px}
+/* Marjon palette: navy #003d50, teal #00857e, blue #0071bc, plum #8b3556 */
+:root{--navy:#003d50;--navy2:#002c3a;--teal:#00857e;--blue:#0071bc;--plum:#8b3556;--ink:#1d1d1b;--muted:#5b6670;--line:#dde5ea;--bg:#f3f6f8;--soft:#f7fafb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+.brand{background:var(--navy)}
+.brand .in{max-width:1040px;margin:0 auto;padding:1rem 1.5rem .2rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.brand img{height:52px;width:auto;display:block}
+.brand .word{font-weight:bold;color:#fff;font-size:1.05rem;line-height:1.15;display:none}
+.brand .sep{width:1px;height:40px;background:rgba(255,255,255,.35)}
+.brand .tool{color:#fff;font-size:.95rem;opacity:.95}
+.brand .tool b{display:block;font-size:1.15rem}
+.hero{background:var(--navy);color:#fff;border-bottom:.3rem solid var(--teal)}
+.hero .in{max-width:1040px;margin:0 auto;padding:1rem 1.5rem 1.4rem}
+.hero h1{margin:0 0 .3rem;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+.hero p{margin:0;opacity:.9;max-width:46rem}
+.steps{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem;padding:0;list-style:none}
+.steps li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:2rem;padding:.3rem .85rem;font-size:.85rem}
+.steps li.done{background:#fff;color:var(--navy);font-weight:bold}
+main{max-width:1040px;margin:0 auto;padding:1.5rem 1.5rem 5rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:.9rem;margin-bottom:1.1rem;overflow:hidden}
+.card>header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.4rem;border-bottom:1px solid var(--line);background:var(--soft)}
+.card>header h2{margin:0;color:var(--navy);font-size:1.15rem;display:flex;align-items:center;gap:.6rem}
+.card .body{padding:1.2rem 1.4rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.9rem;flex:none}
+.note-btn{background:none;border:1px solid #b9c6cd;color:var(--navy);border-radius:2rem;padding:.25rem .7rem;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.note-btn:hover,.note-btn:focus-visible{border-color:var(--navy);outline:none}
 .muted{color:var(--muted);font-size:.9rem}.small{font-size:.82rem}
-.btn{background:var(--navy);color:#fff;border:0;padding:.65rem 1.1rem;border-radius:.6rem;cursor:pointer;font-weight:bold;font-size:.92rem}
+.btn{background:var(--navy);color:#fff;border:0;padding:.7rem 1.15rem;border-radius:.6rem;cursor:pointer;font-weight:bold;font-size:.92rem;min-height:44px}
+.btn:hover{background:var(--navy2)}
 .btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-.drop{border:2px dashed #abd6d9;border-radius:.8rem;padding:1.4rem;text-align:center;background:#f7fbfd;cursor:pointer}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7fc4c0;outline-offset:1px}
+.drop{border:2px dashed #9fcfd2;border-radius:.8rem;padding:1.6rem;text-align:center;background:var(--soft);cursor:pointer}
 .drop.over{background:#e6f4f3}
-select,input[type=text],textarea{font:inherit;padding:.45rem .6rem;border:1px solid #b9c6cd;border-radius:.45rem;width:100%;background:#fff}
-textarea{min-height:2.8rem;resize:vertical}
-label.f{display:block;font-weight:bold;font-size:.82rem;color:var(--navy);margin:.55rem 0 .2rem}
+select,input[type=text],textarea{font:inherit;font-size:16px;padding:.5rem .65rem;border:1px solid #b9c6cd;border-radius:.45rem;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:2.9rem;resize:vertical}
+label.f{display:block;font-weight:bold;font-size:.82rem;color:var(--navy);margin:.6rem 0 .25rem}
 .ok{color:#1d5c34}.warn{color:#9a3b12}
-.stats{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:.8rem 0}
-.stat{border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem}.stat b{display:block;font-size:1.5rem;color:var(--navy)}
-.dim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 7.5rem;gap:.8rem;align-items:center;padding:.3rem 0;border-bottom:1px solid #eef2f4;font-size:.88rem}
-.bar{display:flex;height:.9rem;border-radius:.3rem;overflow:hidden;background:#eef2f4}.bar span{display:block;height:100%}
-.theme{border:1px solid var(--line);border-left:.35rem solid var(--teal);border-radius:.6rem;padding:.9rem 1rem;margin-bottom:.8rem;background:#fff}
+.stats{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:1.1rem}
+.stat{border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem}
+.stat b{display:block;font-size:1.65rem;color:var(--navy);line-height:1.2}
+.stat span{font-size:.88rem;color:var(--muted)}
+.dim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 9.5rem;gap:.9rem;align-items:center;padding:.45rem 0;border-bottom:1px solid #eef2f4;font-size:.9rem}
+.bar{position:relative;display:flex;height:1rem;border-radius:.3rem;overflow:visible;background:#eef2f4}
+.bar span{display:block;height:100%}.bar span:first-child{border-radius:.3rem 0 0 .3rem}.bar span:last-of-type{border-radius:0 .3rem .3rem 0}
+.bar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.pct{font-size:.85rem;line-height:1.3}.pct b{color:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--muted);margin-top:.8rem}
+.legend span::before{content:'';display:inline-block;width:.75rem;height:.75rem;border-radius:.2rem;margin-right:.35rem;vertical-align:-1px;background:var(--c)}
+.theme{border:1px solid var(--line);border-left:.35rem solid var(--teal);border-radius:.7rem;padding:1rem 1.1rem;margin-bottom:.9rem}
 .theme.other{border-left-color:#c9a227}
-.theme h3{margin:0 0 .4rem;font-size:1rem;color:var(--navy)}
-.theme ul{margin:0 0 .5rem;padding-left:1.1rem}.theme li{margin:.2rem 0}
-.flag{display:inline-block;font-size:.72rem;font-weight:bold;background:#fde9dc;color:#9a3b12;border-radius:.3rem;padding:0 .35rem;margin-left:.3rem}
-.resp{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:.6rem;background:#f5f9fc;border-radius:.5rem;padding:.6rem .7rem}
-@media(max-width:700px){.resp,.dim{grid-template-columns:1fr}}
+.theme h3{margin:0 0 .5rem;font-size:1rem;color:var(--navy)}
+.theme ul{margin:0 0 .7rem;padding-left:1.15rem}.theme li{margin:.3rem 0}
+.also{font-size:.75rem;color:var(--muted);margin-left:.35rem;white-space:nowrap}
+.flag{display:inline-block;font-size:.72rem;font-weight:bold;background:#fde9dc;color:#9a3b12;border-radius:.3rem;padding:0 .35rem;margin-left:.35rem}
+.resp{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:.7rem;background:var(--soft);border-radius:.55rem;padding:.7rem .8rem}
+@media(max-width:720px){.resp,.dim{grid-template-columns:1fr}.brand .sep{display:none}}
 details summary{cursor:pointer;color:var(--navy);font-weight:bold}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-iframe{width:100%;height:800px;border:1px solid var(--line);border-radius:.8rem;background:#fff}
+iframe{width:100%;height:820px;border:1px solid var(--line);border-radius:.8rem;background:#fff}
 textarea.out{min-height:7rem;font-family:Consolas,monospace;font-size:.8rem;display:none;margin-top:.6rem}
-footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
 #work{display:none}
+.method{font-size:.88rem;color:var(--muted)}
+.method p{margin:.4rem 0}
+footer.credit{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem 1rem;border-top:1px solid var(--line);background:#fff}
+/* feedback drawer */
+#fbOpen{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;box-shadow:0 6px 18px rgba(0,40,55,.25)}
+#fbOpen .cnt[hidden]{display:none}#fbOpen .cnt{display:inline-block;background:#fff;color:var(--navy);border-radius:1rem;padding:0 .45rem;margin-left:.4rem;font-size:.8rem}
+#fb{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:30;box-shadow:-8px 0 24px rgba(0,40,55,.18);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column}
+#fb.on{transform:none}
+@media(prefers-reduced-motion:reduce){#fb{transition:none}}
+#fb header{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+#fb header h2{margin:0;font-size:1.1rem}
+#fb header button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1;min-width:44px;min-height:44px}
+#fb .in{padding:1rem 1.2rem;overflow:auto;flex:1}
+.rate{display:flex;gap:.4rem}.rate button{flex:1;min-height:44px;border:1px solid #b9c6cd;background:#fff;border-radius:.5rem;cursor:pointer;font-weight:bold;color:var(--navy)}
+.rate button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.notes{list-style:none;padding:0;margin:.4rem 0}
+.notes li{border:1px solid var(--line);border-radius:.5rem;padding:.5rem .65rem;margin-bottom:.4rem;font-size:.88rem;display:flex;justify-content:space-between;gap:.5rem}
+.notes li b{color:var(--navy)}
+.notes button{background:none;border:0;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Module Evaluation Tool</h1>
-  <p>Turn your ML module evaluation into a Canvas feedback page in a few minutes. Files are read in your browser and never uploaded.</p>
-</header>
+<div class="brand"><div class="in">
+  <img src="marjon-gait/src/assets/logo_white.png" alt="Plymouth Marjon University" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <span class="word">Plymouth Marjon<br>University</span>
+  <span class="sep" aria-hidden="true"></span>
+  <span class="tool"><b>Module Evaluation Tool</b>Student feedback into action</span>
+</div></div>
+<section class="hero"><div class="in">
+  <h1>Close the feedback loop in minutes</h1>
+  <p>Add your ML module evaluation spreadsheets, read what students said, write your actions and copy a ready-made Canvas page. Files are read in your browser and never leave your computer.</p>
+  <ol class="steps" id="stepper"><li id="st1">1. Add files</li><li id="st2">2. Review ratings</li><li id="st3">3. Respond to comments</li><li id="st4">4. Publish</li></ol>
+</div></section>
 <main>
-<div class="card">
-  <h2><span class="num">1</span>Add the two ML spreadsheets</h2>
-  <div class="drop" id="drop"><strong>Drop both .xlsx files here</strong> <span class="muted">or click to choose</span><input type="file" id="file" accept=".xlsx" multiple hidden></div>
-  <p class="small" id="fileStatus"></p>
-  <div id="modRow" style="display:none"><label class="f">Module</label><select id="moduleSel"></select></div>
-</div>
+<section class="card" data-sec="Adding files">
+  <header><h2><span class="num">1</span>Add the two ML spreadsheets</h2><button class="note-btn" data-note="Adding files">Comment on this</button></header>
+  <div class="body">
+    <div class="drop" id="drop" role="button" tabindex="0"><strong>Drop both .xlsx files here</strong><br><span class="muted">or click to choose them (the ratings file and the comments file)</span><input type="file" id="file" accept=".xlsx" multiple hidden></div>
+    <p class="small" id="fileStatus" style="margin:.6rem 0 0"></p>
+    <div id="modRow" style="display:none"><label class="f" for="moduleSel">Module</label><select id="moduleSel"></select></div>
+  </div>
+</section>
 
 <div id="work">
-<div class="card">
-  <h2><span class="num">2</span>At a glance</h2>
-  <div class="stats" id="stats"></div>
-  <div id="dims"></div>
-  <p class="muted small" style="margin:.5rem 0 0">Green is Excellent/Good (or agree), grey is Satisfactory/neutral, red is Unsatisfactory (or disagree). Numbers are small, so read the counts rather than the percentages.</p>
-</div>
-
-<div class="card">
-  <h2><span class="num">3</span>What students said, and your response</h2>
-  <p class="muted" style="margin-top:0">Every improvement comment is shown, grouped by theme. For each theme, write a short action and say when it will happen. Leave the action blank to keep that theme off the student page; its comments still go in the report.</p>
-  <div id="themes"></div>
-  <details style="margin-top:.6rem"><summary id="posSum">What students liked</summary><ul id="posList" style="margin:.5rem 0 0"></ul></details>
-</div>
-
-<div class="card">
-  <h2><span class="num">4</span>Get the page</h2>
-  <div class="row">
-    <button class="btn" id="copyHtml">Copy Canvas page HTML</button>
-    <button class="btn alt" id="dlRep">Download report (all comments)</button>
-    <button class="btn alt" id="copyRep">Copy report HTML</button>
-    <span id="copied" class="muted"></span>
+<section class="card" data-sec="Ratings">
+  <header><h2><span class="num">2</span>Ratings at a glance</h2><button class="note-btn" data-note="Ratings">Comment on this</button></header>
+  <div class="body">
+    <div class="stats" id="stats"></div>
+    <div id="dims"></div>
+    <div class="legend"><span style="--c:#2f8f6b">Excellent / Good (agree)</span><span style="--c:#c9ced2">Satisfactory (neutral)</span><span style="--c:#c4563a">Unsatisfactory (disagree)</span><span style="--c:#1d1d1b">Subject average (all modules in the file)</span></div>
+    <p class="muted small" style="margin:.6rem 0 0">The range under each percentage is a 95% confidence interval. With small numbers of responses it is wide, so treat differences of a few percentage points as noise.</p>
   </div>
-  <textarea class="out" id="copyBox" readonly></textarea>
-  <p class="muted small">In Canvas: create a page, open the HTML editor, paste, save. The report lists every comment with its theme and your response, for your records or module report.</p>
-  <details><summary>Page options (optional)</summary>
-    <label class="f">Signed by</label><input type="text" id="sName">
-    <label class="f">What students valued</label><textarea id="sStrengths"></textarea>
-    <label class="f">Opening text</label><textarea id="sSummary"></textarea>
-    <label class="f">Canvas links for the buttons at the top of the page (leave blank to hide)</label>
-    <div id="navFields"></div>
-  </details>
-  <div class="row" style="justify-content:space-between;margin:1rem 0 .5rem"><strong style="color:#003d50">Preview</strong><select id="pvSel" style="width:auto"><option value="page">Canvas page</option><option value="report">Report</option></select></div>
-  <iframe id="preview" title="Preview"></iframe>
+</section>
+
+<section class="card" data-sec="Comments and actions">
+  <header><h2><span class="num">3</span>What students said, and your response</h2><button class="note-btn" data-note="Comments and actions">Comment on this</button></header>
+  <div class="body">
+    <p class="muted" style="margin-top:0">Every improvement comment is shown, grouped by its main theme; other themes a comment touches are noted beside it. Write a short action for each theme and say when it will happen. Leave an action blank to keep that theme off the student page; its comments still go in the report.</p>
+    <div id="themes"></div>
+    <details style="margin-top:.6rem"><summary id="posSum">What students liked</summary><ul id="posList" style="margin:.5rem 0 0"></ul></details>
+  </div>
+</section>
+
+<section class="card" data-sec="Publishing">
+  <header><h2><span class="num">4</span>Publish to Canvas</h2><button class="note-btn" data-note="Publishing">Comment on this</button></header>
+  <div class="body">
+    <div class="row">
+      <button class="btn" id="copyHtml">Copy Canvas page HTML</button>
+      <button class="btn alt" id="dlRep">Download report</button>
+      <button class="btn alt" id="copyRep">Copy report HTML</button>
+      <span id="copied" class="muted" role="status"></span>
+    </div>
+    <textarea class="out" id="copyBox" readonly aria-label="Text to copy"></textarea>
+    <p class="muted small">In Canvas: create a page, open the HTML editor, paste and save. The report lists every comment with its theme and your response, for your records or module report.</p>
+    <details><summary>Page options</summary>
+      <label class="f" for="sName">Signed by</label><input type="text" id="sName">
+      <label class="f" for="sStrengths">What students valued</label><textarea id="sStrengths"></textarea>
+      <label class="f" for="sSummary">Opening text</label><textarea id="sSummary"></textarea>
+      <label class="f">Canvas links for the buttons at the top of the page (leave blank to hide)</label>
+      <div id="navFields"></div>
+    </details>
+    <div class="row" style="justify-content:space-between;margin:1rem 0 .5rem"><strong style="color:#003d50">Preview</strong><select id="pvSel" style="width:auto" aria-label="Preview"><option value="page">Canvas page</option><option value="report">Report</option></select></div>
+    <iframe id="preview" title="Preview"></iframe>
+  </div>
+</section>
 </div>
-</div>
+
+<details class="card method" style="padding:1rem 1.4rem"><summary>How this tool works</summary>
+  <p><strong>Ratings</strong> are counted for each dimension. "Positive" means Excellent or Good (Definitely or Mostly agree for overall satisfaction). Each percentage has a Wilson 95% confidence interval, and the subject average is pooled across every module in the uploaded file.</p>
+  <p><strong>Comments</strong> are sorted using a predefined set of themes, each with a list of keywords (a dictionary-based coding approach). Matching allows for common misspellings and word endings. A comment is grouped under the highest-priority theme it matches and any other matching themes are listed beside it; comments that match no theme are kept under "Other comments".</p>
+  <p><strong>Every comment</strong> is shown in full on screen and in the report, so the lecturer always makes the final judgement. Comments are flagged if they contain sensitive wording or what may be a person's name.</p>
+  <p><strong>Privacy:</strong> the spreadsheets are processed entirely in your browser. Nothing is uploaded or stored.</p>
+</details>
 </main>
-<footer class="credit">Dr Tommy Bright, Senior Lecturer in Sports Biomechanics, Plymouth Marjon University</footer>
+<footer class="credit">Module Evaluation Tool · Developed by Dr Tommy Bright, Senior Lecturer in Sports Biomechanics, Plymouth Marjon University</footer>
+
+<button class="btn" id="fbOpen" aria-controls="fb">Feedback on this tool<span class="cnt" id="fbCnt" hidden>0</span></button>
+<aside id="fb" aria-label="Feedback on this tool" aria-hidden="true">
+  <header><h2>Feedback on this tool</h2><button id="fbClose" aria-label="Close">&times;</button></header>
+  <div class="in">
+    <p class="muted" style="margin-top:0">Add notes as you go using the "Comment on this" buttons, then send them all at once. Nothing is saved until you send.</p>
+    <label class="f">How useful would this be for your modules?</label>
+    <div class="rate" id="rate"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    <p class="small muted" style="margin:.2rem 0 0">1 = not useful, 5 = very useful</p>
+    <label class="f" for="fbSec">Note about</label>
+    <select id="fbSec"><option>General</option><option>Adding files</option><option>Ratings</option><option>Comments and actions</option><option>Publishing</option><option>The Canvas page</option><option>The report</option></select>
+    <label class="f" for="fbText">Your note</label>
+    <textarea id="fbText" placeholder="What works, what doesn't, what's missing?" style="min-height:5rem"></textarea>
+    <button class="btn alt" id="fbAdd" style="margin-top:.6rem;width:100%">Add note</button>
+    <ul class="notes" id="fbNotes"></ul>
+    <label class="f" for="fbName">Your name (optional)</label><input type="text" id="fbName">
+    <button class="btn" id="fbSend" style="margin-top:.9rem;width:100%">Send feedback by email</button>
+    <button class="btn alt" id="fbCopy" style="margin-top:.5rem;width:100%">Copy feedback instead</button>
+    <textarea class="out" id="fbBox" readonly aria-label="Feedback to copy"></textarea>
+    <p class="small muted" id="fbStatus" role="status"></p>
+  </div>
+</aside>
 <script id="core">
 // ---------- xlsx reading (no libraries) ----------
 async function inflateRaw(bytes){
@@ -175,17 +265,17 @@ function summarise(quant,ref){
 
 // ---------- themes ----------
 const DEFAULT_THEMES=[
- ['Feedback on work','feedback'],
- ['Data collection','collect*, data'],
- ['Recap and consolidation','recap*, revis*, knowledge check*, recall, consolidat*'],
- ['Assessment guidance','assess*, assesment*, assignment*, brief*, report*, presentation*, powerpoint*, deadline*, criteria, marking, submission*, exam*'],
- ['Clarity of explanation','explain*, explanation*, clear*, clarity, clarif*, understand*, confus*, complicat*, simpl*, breaking, broken down, break down, in depth, depth, difficult*, hard to follow, technical'],
- ['Discussion and interaction','discuss*, talk*, group*, peer*, each other, interact*, engag*'],
- ['Practical and hands-on work','practical*, practicle*, hands on, hands-on, lab, labs, equipment, kit, technology, palpat*, experiment*'],
- ['Pace and time','rush*, pace, fast, quick*, slow*, time'],
- ['Resources and Canvas','canvas, resource*, slide*, recording*, reading*, page'],
- ['Organisation and structure','organis*, organiz*, timetable*, schedule*, structur*, plan*'],
- ['Support and guidance','support*, help*, guidance, encourag*'],
+ ['Feedback on work','feedback, feed back, feed forward, feedforward'],
+ ['Data collection','collect*, data, testing, measur*'],
+ ['Recap and consolidation','recap*, revis*, knowledge check*, recall, consolidat*, quiz*, summar*, go over, going over, refresh*'],
+ ['Assessment guidance','assess*, assignment*, brief*, lab report*, report*, presentation*, powerpoint*, deadline*, criteria, marking, mark scheme*, rubric*, submission*, submit*, coursework, essay*, exam*, grade*'],
+ ['Clarity of explanation','explain*, explanation*, clear*, unclear, clarity, clarif*, understand*, confus*, complicat*, simpl*, breaking, broken down, break down, step by step, in depth, depth, difficult*, hard to follow, technical, jargon, vague, overwhelm*, example*, worked example*'],
+ ['Discussion and interaction','discuss*, talk*, group*, peer*, each other, interact*, engag*, seminar*, debate*'],
+ ['Practical and hands-on work','practical*, practicle*, hands on, hands-on, lab, labs, laborator*, equipment, kit, technology, palpat*, experiment*, demonstrat*, applied'],
+ ['Pace and time','rush*, pace, fast, quick*, slow*, time, too much, overload*, workload'],
+ ['Resources and Canvas','canvas, resource*, slide*, recording*, reading*, video*, notes, handout*, page'],
+ ['Organisation and structure','organis*, organiz*, timetable*, schedule*, structur*, plan*, communicat*, email*, announce*, room*'],
+ ['Support and guidance','support*, help*, guidance, encourag*, approachab*, availab*, office hour*, one to one'],
  ['Choice and independence','freedom, choose, chose, choice, tailor*, independen*, interest*'],
  ['Content and topics','content, topic*, theory, theories, mechanic*, biomechanic*, movement*, sport*, analys*']
 ];
@@ -197,7 +287,21 @@ function kwRegex(list){
   });
   return parts.length?new RegExp(parts.join('|'),'gi'):null;
 }
-function autoThemes(text,themes){return themes.filter(t=>{const r=kwRegex(t.kw);return r&&r.test(text);}).map(t=>t.id);}
+function osa(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=0;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+  return d[a.length][b.length];}
+const KW_CACHE={};
+function kwParse(list){return KW_CACHE[list]=KW_CACHE[list]||list.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean).map(k=>{const stem=k.endsWith('*'),w=stem?k.slice(0,-1):k;return {w,stem,phrase:/[\s-]/.test(w)};});}
+function normText(t){return ' '+t.toLowerCase().replace(/[^a-z0-9'\s-]/g,' ').replace(/[\s-]+/g,' ').trim()+' ';}
+function kwHit(norm,toks,k){
+  if(k.phrase){const p=k.w.replace(/-/g,' ');return k.stem?norm.includes(' '+p):norm.includes(' '+p+' ');}
+  return toks.some(t=>{
+    if(k.stem){if(t.startsWith(k.w))return true;return k.w.length>=6&&t.length>=k.w.length&&osa(t.slice(0,k.w.length),k.w)<=1;}
+    if(t===k.w||t===k.w+'s')return true;return k.w.length>=6&&Math.abs(t.length-k.w.length)<=1&&osa(t,k.w)<=1;});
+}
+function autoThemes(text,themes){const norm=normText(text),toks=norm.trim().split(' ');return themes.filter(t=>kwParse(t.kw).some(k=>kwHit(norm,toks,k))).map(t=>t.id);}
+function wilson(k,n){if(!n)return [0,0];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-h),Math.min(1,c+h)];}
+function benchmark(quant){const all=quant.dims.map((d,j)=>{let k=0,n=0;quant.records.forEach(r=>{const v=r.vals[j];if(!v)return;n++;if(POSITIVE.has(v))k++;});return {name:d,k,n,pct:n?Math.round(100*k/n):0};});return all;}
 const NAME_SKIP=new Set(['I','Canvas','Excel','PowerPoint','Quintic','Marjon','Plymouth','Ok','OK','Also','Maybe','More','Some','The','It','A','Its','This','When','Sometimes','Nothing','Having','Learning','Getting','Doing','Seeing','Videoing','Explain','Going','Better','Simpler','Strip','Breaking','Freedom','Hands','Performance','Support','Assessments','Practicals','Lab','Labs','Dr','Mr','Mrs','Ms','Miss','Monday','Tuesday','Wednesday','Thursday','Friday','English','CMJ','SJ','DJ','EMG','PA','UK']);
 function flagsFor(text,mlNames){
   const f=[];const r=kwRegex(FLAG_TERMS);const m=r?text.match(r):null;
@@ -316,6 +420,7 @@ function csvRecord(rows){
 </script>
 <script>
 {
+const FEEDBACK_EMAIL='';
 const PHRASE={
 'Feedback on work':'students requested more feedback on their work.',
 'Data collection':'students requested more support with collecting data.',
@@ -332,10 +437,13 @@ const PHRASE={
 'Content and topics':'students commented on the content and topics covered.',
 'Other comments':'students made a number of individual suggestions.'};
 const THEMES=DEFAULT_THEMES.map(([name,kw],i)=>({id:'t'+i,name,kw}));
+const tname=id=>THEMES.find(x=>x.id===id).name;
 const S={quant:null,qual:null,ref:null,groups:[],resp:{}};
 const $=id=>document.getElementById(id);
+const step=n=>{for(let i=1;i<=4;i++)$('st'+i).classList.toggle('done',i<=n);};
 const drop=$('drop'),fileIn=$('file');
 drop.onclick=()=>fileIn.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click();}};
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
 drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files);};
@@ -347,6 +455,7 @@ async function addFiles(list){
   if(errs.length)st.push('<span class="warn">Could not read: '+esc(errs.join(', '))+'</span>');
   $('fileStatus').innerHTML=st.join(' · ');
   if(!S.quant&&!S.qual)return;
+  step(1);
   const mods={};[S.quant,S.qual].filter(Boolean).forEach(x=>x.records.forEach(r=>{if(!mods[r.ref])mods[r.ref]=r;}));
   $('moduleSel').innerHTML='<option value="">Choose your module…</option>'+Object.keys(mods).sort().map(r=>`<option value="${esc(r)}">${esc(moduleCode(r))}: ${esc(mods[r].name)}${mods[r].ml?' ('+esc(mods[r].ml)+')':''}</option>`).join('');
   $('modRow').style.display='block';
@@ -357,61 +466,83 @@ function load(ref){
   const b=S.qual?buildComments(S.qual,ref):{comments:[]};
   S.comments=b.comments;
   const imp=S.comments.filter(c=>c.type==='imp'&&!c.nosug);
-  imp.forEach(c=>{const t=autoThemes(c.text,THEMES);c.theme=t.length?THEMES.find(x=>x.id===t[0]).name:'Other comments';});
-  S.comments.filter(c=>c.type==='pos').forEach(c=>{c.themes=autoThemes(c.text,THEMES).map(id=>THEMES.find(x=>x.id===id).name);});
+  imp.forEach(c=>{const t=autoThemes(c.text,THEMES);c.theme=t.length?tname(t[0]):'Other comments';c.also=t.slice(1).map(tname);});
+  S.comments.filter(c=>c.type==='pos').forEach(c=>{c.themes=autoThemes(c.text,THEMES).map(tname);});
   const names=[...new Set(imp.map(c=>c.theme))];
   S.groups=names.map(n=>({name:n,items:imp.filter(c=>c.theme===n)})).sort((a,b)=>(a.name==='Other comments')-(b.name==='Other comments')||b.items.length-a.items.length);
   S.groups.forEach(g=>S.resp[g.name]={feedback:PHRASE[g.name]||'students commented on '+g.name.toLowerCase()+'.',action:'',timing:'now'});
-  const any=S.quant||S.qual;const rec=any.records.find(r=>r.ref===ref)||{};
+  const rec=(S.qual||S.quant).records.find(r=>r.ref===ref)||(S.quant||S.qual).records.find(r=>r.ref===ref)||{};
   $('sName').value=rec.ml&&rec.ml.includes(',')?rec.ml.split(',').map(s=>s.trim()).reverse().join(' '):(rec.ml||'');
-  const sm=S.quant?summarise(S.quant,ref):null;S.sm=sm;
+  const sm=S.quant?summarise(S.quant,ref):null;S.sm=sm;S.bench=S.quant?benchmark(S.quant):null;
   const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
   $('sSummary').value=(sm?`Thank you to all students who completed the module evaluation. There were ${sm.n} responses${ov&&ov.n?`, and ${ov.pct}% of respondents agreed that they were satisfied with the module overall`:''}.`:'Thank you to all students who completed the module evaluation.')+' Where possible, changes will be made before the module concludes, and the remaining feedback will inform the module in '+nextYear(ref)+'.';
   const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug);const cnt={};pos.forEach(c=>c.themes.forEach(t=>cnt[t]=(cnt[t]||0)+1));
   const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(t=>t.toLowerCase());
   $('sStrengths').value=top.length?'students particularly valued '+top.join(' and ')+'.':'';
-  $('navFields').innerHTML=['Module homepage','Assessment overview','Reading list & resources'].map((l,i)=>`<div class="row" style="margin-bottom:.4rem"><input type="text" id="nl${i}" value="${esc(l)}" style="flex:1 1 180px"><input type="text" id="nu${i}" placeholder="https://marjon.instructure.com/courses/…" style="flex:3 1 300px"></div>`).join('');
-  document.querySelectorAll('#work input,#work textarea').forEach(el=>{if(!el.dataset.g)el.oninput=refresh;});
-  renderGlance(imp.length);renderThemes();refresh();
+  $('navFields').innerHTML=['Module homepage','Assessment overview','Reading list & resources'].map((l,i)=>`<div class="row" style="margin-bottom:.4rem"><input type="text" id="nl${i}" value="${esc(l)}" style="flex:1 1 180px" aria-label="Button ${i+1} label"><input type="text" id="nu${i}" placeholder="https://marjon.instructure.com/courses/…" style="flex:3 1 300px" aria-label="Button ${i+1} link"></div>`).join('');
+  ['sName','sStrengths','sSummary','nl0','nl1','nl2','nu0','nu1','nu2'].forEach(id=>$(id).oninput=refresh);
+  renderGlance(imp.length);renderThemes();refresh();step(2);
   $('work').style.display='block';
 }
 const COL=l=>POSITIVE.has(l)?'#2f8f6b':NEGATIVE.has(l)?'#c4563a':'#c9ced2';
+const ci=(k,n)=>wilson(k,n).map(x=>Math.round(100*x)).join('–')+'%';
 function renderGlance(nImp){
   const sm=S.sm;const ov=sm&&(sm.dims.find(d=>/overall/i.test(d.name))||sm.dims[sm.dims.length-1]);
-  $('stats').innerHTML=`<div class="stat"><b>${sm?sm.n:'–'}</b>responses</div><div class="stat"><b>${ov?ov.pct+'%':'–'}</b>satisfied overall${ov?' ('+ov.pos+' of '+ov.n+')':''}</div><div class="stat"><b>${nImp}</b>improvement comments</div><div class="stat"><b>${S.comments.filter(c=>c.type==='pos'&&!c.nosug).length}</b>positive comments</div>`;
-  $('dims').innerHTML=sm?sm.dims.map(d=>`<div class="dim"><span>${esc(d.name)}</span><div class="bar" title="${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(', ')}">${d.levels.map(l=>`<span style="width:${100*d.counts[l]/d.n}%;background:${COL(l)}"></span>`).join('')}</div><span class="small">${d.pos} of ${d.n} positive${d.neg?`<br><strong class="warn">${d.neg} negative</strong>`:''}</span></div>`).join(''):'<p class="muted">No ratings file added.</p>';
+  const bOv=ov&&S.bench.find(b=>b.name===ov.name);
+  $('stats').innerHTML=`<div class="stat"><b>${sm?sm.n:'–'}</b><span>responses</span></div><div class="stat"><b>${ov?ov.pct+'%':'–'}</b><span>satisfied overall${ov?' ('+ov.pos+' of '+ov.n+')':''}${bOv?'<br>subject average '+bOv.pct+'%':''}</span></div><div class="stat"><b>${nImp}</b><span>improvement comments</span></div><div class="stat"><b>${S.comments.filter(c=>c.type==='pos'&&!c.nosug).length}</b><span>positive comments</span></div>`;
+  $('dims').innerHTML=sm?sm.dims.map(d=>{const b=S.bench.find(x=>x.name===d.name);return `<div class="dim"><span>${esc(d.name)}</span><div class="bar" title="${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(', ')}">${d.levels.map(l=>`<span style="width:${100*d.counts[l]/d.n}%;background:${COL(l)}"></span>`).join('')}${b?`<i style="left:${b.pct}%" title="Subject average ${b.pct}% positive"></i>`:''}</div><span class="pct"><b>${d.pct}%</b> positive (${d.pos}/${d.n})<br><span class="muted small">range ${ci(d.pos,d.n)} · subject ${b?b.pct+'%':'–'}</span>${d.neg?`<br><strong class="warn small">${d.neg} negative</strong>`:''}</span></div>`;}).join(''):'<p class="muted">No ratings file added.</p>';
 }
 function renderThemes(){
   $('themes').innerHTML=S.groups.length?S.groups.map((g,i)=>{const r=S.resp[g.name];return `<div class="theme ${g.name==='Other comments'?'other':''}"><h3>${esc(g.name)} <span class="muted small">(${g.items.length} comment${g.items.length>1?'s':''})</span></h3>
-  <ul>${g.items.map(c=>`<li>${esc(c.text)}${c.flags.map(f=>`<span class="flag" title="Check before sharing">${esc(f)}</span>`).join('')}</li>`).join('')}</ul>
-  <div class="resp"><div><label class="f" style="margin-top:0">Your action</label><textarea data-g="${i}" data-k="action" placeholder="e.g. a lab report guidance page is now on Canvas.">${esc(r.action)}</textarea>
-  <details class="small" style="margin-top:.3rem"><summary style="font-weight:normal">Edit how this feedback is summarised for students</summary><textarea data-g="${i}" data-k="feedback" style="margin-top:.3rem">${esc(r.feedback)}</textarea></details></div>
-  <div><label class="f" style="margin-top:0">When</label><select data-g="${i}" data-k="timing"><option value="now">This year</option><option value="next">Next year (${esc(nextYear(S.ref))})</option></select></div></div></div>`;}).join(''):'<p class="muted">No improvement comments for this module.</p>';
-  $('themes').querySelectorAll('[data-g]').forEach(el=>{el.value=S.resp[S.groups[el.dataset.g].name][el.dataset.k];el.oninput=el.onchange=()=>{S.resp[S.groups[el.dataset.g].name][el.dataset.k]=el.value;refresh();};});
+  <ul>${g.items.map(c=>`<li>${esc(c.text)}${c.also.length?`<span class="also">also: ${esc(c.also.join(', '))}</span>`:''}${c.flags.map(f=>`<span class="flag" title="Check before sharing">${esc(f)}</span>`).join('')}</li>`).join('')}</ul>
+  <div class="resp"><div><label class="f" style="margin-top:0" for="act${i}">Your action</label><textarea id="act${i}" data-g="${i}" data-k="action" placeholder="e.g. a lab report guidance page is now on Canvas."></textarea>
+  <details class="small" style="margin-top:.35rem"><summary style="font-weight:normal">Edit how this feedback is summarised for students</summary><textarea data-g="${i}" data-k="feedback" style="margin-top:.3rem" aria-label="Feedback summary"></textarea></details></div>
+  <div><label class="f" style="margin-top:0" for="tim${i}">When</label><select id="tim${i}" data-g="${i}" data-k="timing"><option value="now">This year</option><option value="next">Next year (${esc(nextYear(S.ref))})</option></select></div></div></div>`;}).join(''):'<p class="muted">No improvement comments for this module.</p>';
+  $('themes').querySelectorAll('[data-g]').forEach(el=>{el.value=S.resp[S.groups[el.dataset.g].name][el.dataset.k];el.oninput=el.onchange=()=>{S.resp[S.groups[el.dataset.g].name][el.dataset.k]=el.value;refresh();if(actions().length)step(3);};});
   const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug);
   $('posSum').textContent=`What students liked (${pos.length} comments)`;
   $('posList').innerHTML=pos.map(c=>`<li>${esc(c.text)}${c.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</li>`).join('');
 }
-function actions(){return S.groups.filter(g=>S.resp[g.name].action.trim()).map(g=>{const r=S.resp[g.name];const f=r.feedback.trim();return {title:g.name==='Other comments'?'Other suggestions':g.name,feedback:f,action:r.action.trim(),timing:r.timing};});}
+function actions(){return S.groups.filter(g=>S.resp[g.name].action.trim()).map(g=>{const r=S.resp[g.name];return {title:g.name==='Other comments'?'Other suggestions':g.name,feedback:r.feedback.trim(),action:r.action.trim(),timing:r.timing};});}
 function opts(){return {code:moduleCode(S.ref),title:'Module Evaluation: Student Feedback and Actions',subtitle:'Summary of the module evaluation and the module team’s response',name:$('sName').value,role:'Module Leader',nowHeading:'Actions this year',nextHeading:'Actions for '+nextYear(S.ref),summary:$('sSummary').value,intro:'',strengths:$('sStrengths').value,close:'Thank you again for your feedback. Further comments are welcome at any point, either in person after a session or by email.',nav:[0,1,2].map(i=>({label:$('nl'+i).value,url:$('nu'+i).value})),actions:actions()};}
 function report(){
   const o=opts(),sm=S.sm,rec=(S.qual||S.quant).records.find(r=>r.ref===S.ref)||{};
   const pos=S.comments.filter(c=>c.type==='pos'&&!c.nosug),nos=S.comments.filter(c=>c.nosug);
   const n=S.groups.reduce((a,g)=>a+g.items.length,0);
-  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(o.code)} module evaluation report</title><style>@page{size:A4;margin:15mm}body{font:10.5pt/1.45 Arial,sans-serif;color:#1d1d1b;max-width:860px;margin:0 auto;padding:20px}h1{font-size:17pt;color:#003d50;margin:0}h2{font-size:12pt;color:#003d50;border-bottom:2px solid #00857e;padding-bottom:3px;margin:20px 0 8px}h3{font-size:10.5pt;margin:12px 0 3px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9e2e7;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef5f8;font-size:9pt}ul{margin:3px 0 6px;padding-left:18px}.r{background:#f5f9fc;border-left:3px solid #00857e;padding:5px 8px;margin:4px 0 10px}.none{border-left-color:#c9a227}.m{color:#5b6670}</style></head><body>
+  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(o.code)} module evaluation report</title><style>@page{size:A4;margin:15mm}body{font:10.5pt/1.45 Arial,sans-serif;color:#1d1d1b;max-width:860px;margin:0 auto;padding:20px}h1{font-size:17pt;color:#003d50;margin:0}h2{font-size:12pt;color:#003d50;border-bottom:2px solid #00857e;padding-bottom:3px;margin:20px 0 8px}h3{font-size:10.5pt;margin:12px 0 3px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9e2e7;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef5f8;font-size:9pt}ul{margin:3px 0 6px;padding-left:18px}.r{background:#f5f9fc;border-left:3px solid #00857e;padding:5px 8px;margin:4px 0 10px}.none{border-left-color:#c9a227}.m{color:#5b6670}.band{background:#003d50;padding:12px 16px;border-radius:6px;margin-bottom:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.band img{height:40px;display:block}</style></head><body>
+<div class="band"><img src="${esc(new URL('marjon-gait/src/assets/logo_white.png',location.href).href)}" alt="Plymouth Marjon University" onerror="this.parentNode.remove()"></div>
 <h1>Module evaluation report</h1><p class="m">${esc(o.code)} ${esc(rec.name||'')} (${esc(S.ref)}) · ${esc(rec.ml||'')} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
 <p><strong>All ${n} improvement comments and ${pos.length} positive comments are included in this report.</strong>${nos.length?` ${nos.length} response${nos.length>1?'s':''} made no suggestion.`:''}</p>
-${sm?`<h2>Ratings</h2><table><tr><th>Dimension</th><th>Responses</th><th>Positive</th></tr>${sm.dims.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</td><td>${d.pos} of ${d.n} (${d.pct}%)</td></tr>`).join('')}</table>`:''}
-<h2>Improvement comments and responses</h2>${S.groups.map(g=>{const r=S.resp[g.name];return `<h3>${esc(g.name)} (${g.items.length})</h3><ul>${g.items.map(c=>`<li>${esc(c.text)}${c.flags.length?' <em class="m">['+esc(c.flags.join('; '))+']</em>':''}</li>`).join('')}</ul>${r.action.trim()?`<div class="r"><strong>${r.timing==='now'?'This year':'Next year ('+esc(nextYear(S.ref))+')'}:</strong> ${esc(r.action)}</div>`:'<div class="r none m">No action recorded.</div>'}`;}).join('')}
+${sm?`<h2>Ratings</h2><table><tr><th>Dimension</th><th>Responses</th><th>Positive (95% CI)</th><th>Subject</th></tr>${sm.dims.map(d=>{const b=S.bench.find(x=>x.name===d.name);return `<tr><td>${esc(d.name)}</td><td>${d.levels.map(l=>esc(l)+' '+d.counts[l]).join(' · ')}</td><td>${d.pos} of ${d.n}, ${d.pct}% (${ci(d.pos,d.n)})</td><td>${b?b.pct+'%':''}</td></tr>`;}).join('')}</table><p class="m" style="font-size:9pt">Positive = Excellent or Good (Definitely or Mostly agree for overall satisfaction). Subject = all modules in the uploaded file.</p>`:''}
+<h2>Improvement comments and responses</h2>${S.groups.map(g=>{const r=S.resp[g.name];return `<h3>${esc(g.name)} (${g.items.length})</h3><ul>${g.items.map(c=>`<li>${esc(c.text)}${c.also.length?' <span class="m">(also: '+esc(c.also.join(', '))+')</span>':''}${c.flags.length?' <em class="m">['+esc(c.flags.join('; '))+']</em>':''}</li>`).join('')}</ul>${r.action.trim()?`<div class="r"><strong>${r.timing==='now'?'This year':'Next year ('+esc(nextYear(S.ref))+')'}:</strong> ${esc(r.action)}</div>`:'<div class="r none m">No action recorded.</div>'}`;}).join('')}
 <h2>What students liked</h2><ul>${pos.map(c=>`<li>${esc(c.text)}</li>`).join('')}</ul></body></html>`;
 }
 function refresh(){$('preview').srcdoc=$('pvSel').value==='report'?report():'<!doctype html><html><body style="margin:0;padding:1rem;background:#fff">'+canvasHtml(opts())+'</body></html>';}
 $('pvSel').onchange=refresh;
-function copy(t){const fb=()=>{const b=$('copyBox');b.style.display='block';b.value=t;b.select();$('copied').textContent='Press Ctrl/Cmd + C to copy';};try{navigator.clipboard.writeText(t).then(()=>{$('copyBox').style.display='none';$('copied').textContent='Copied';setTimeout(()=>$('copied').textContent='',2500);},fb);}catch(e){fb();}}
-$('copyHtml').onclick=()=>{if(!actions().length&&!confirmNone())return;copy(canvasHtml(opts()));};
-function confirmNone(){$('copied').textContent='Add at least one action first';return false;}
-$('copyRep').onclick=()=>copy(report());
+function copy(t,box,stat){const fb=()=>{const b=$(box);b.style.display='block';b.value=t;b.select();$(stat).textContent='Press Ctrl/Cmd + C to copy';};try{navigator.clipboard.writeText(t).then(()=>{$(box).style.display='none';$(stat).textContent='Copied';setTimeout(()=>$(stat).textContent='',2500);},fb);}catch(e){fb();}}
+$('copyHtml').onclick=()=>{if(!actions().length){$('copied').textContent='Add at least one action first';return;}copy(canvasHtml(opts()),'copyBox','copied');step(4);};
+$('copyRep').onclick=()=>copy(report(),'copyBox','copied');
 $('dlRep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/html'}));a.download=moduleCode(S.ref)+'_module_evaluation_report.html';a.click();};
+
+// feedback drawer
+const FB={rating:0,notes:[]};
+const fb=$('fb');
+const openFb=sec=>{fb.classList.add('on');fb.setAttribute('aria-hidden','false');if(sec)$('fbSec').value=sec;setTimeout(()=>$('fbText').focus(),50);};
+$('fbOpen').onclick=()=>openFb();
+$('fbClose').onclick=()=>{fb.classList.remove('on');fb.setAttribute('aria-hidden','true');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fb.classList.contains('on'))$('fbClose').click();});
+document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>openFb(b.dataset.note));
+$('rate').querySelectorAll('button').forEach(b=>b.onclick=()=>{FB.rating=+b.dataset.v;$('rate').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+function renderNotes(){$('fbNotes').innerHTML=FB.notes.map((n,i)=>`<li><span><b>${esc(n.sec)}:</b> ${esc(n.text)}</span><button data-i="${i}" aria-label="Remove note">&times;</button></li>`).join('');
+  $('fbNotes').querySelectorAll('button').forEach(b=>b.onclick=()=>{FB.notes.splice(+b.dataset.i,1);renderNotes();});
+  $('fbCnt').hidden=!FB.notes.length;$('fbCnt').textContent=FB.notes.length;}
+$('fbAdd').onclick=()=>{const t=$('fbText').value.trim();if(!t)return;FB.notes.push({sec:$('fbSec').value,text:t});$('fbText').value='';renderNotes();$('fbStatus').textContent='Note added. Add more or send when ready.';};
+function fbText(){const pending=$('fbText').value.trim();const notes=pending?[...FB.notes,{sec:$('fbSec').value,text:pending}]:FB.notes;
+  return ['Feedback on the Module Evaluation Tool','',`From: ${$('fbName').value.trim()||'(not given)'}`,`Usefulness (1-5): ${FB.rating||'(not given)'}`,'',...notes.map(n=>`[${n.sec}] ${n.text}`)].join('\n');}
+$('fbSend').onclick=()=>{if(!FB.notes.length&&!$('fbText').value.trim()&&!FB.rating){$('fbStatus').textContent='Add a rating or a note first.';return;}
+  location.href='mailto:'+encodeURIComponent(FEEDBACK_EMAIL)+'?subject='+encodeURIComponent('Module Evaluation Tool feedback')+'&body='+encodeURIComponent(fbText());
+  $('fbStatus').textContent='Your email app should open with the feedback ready to send. If nothing happens, use "Copy feedback instead".';};
+$('fbCopy').onclick=()=>copy(fbText(),'fbBox','fbStatus');
 }
 </script>
 </body>
